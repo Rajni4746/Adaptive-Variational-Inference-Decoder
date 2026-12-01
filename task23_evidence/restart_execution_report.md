@@ -53,3 +53,20 @@ Not established:
 
 Estimator timing and Fisher confidence-interval Monte Carlo trials
 are not substitutes for deployment calibration timing or shot count.
+
+## Physical-backend access audit
+
+The current Codespaces user cannot read or write `/dev/mem`. In
+`weight_reg_driver.c`, `wrd_open()` falls back to an in-memory register
+bank and sets `is_emulated = 1` when opening `/dev/mem` fails or when
+`mmap()` fails. The physical HAL dispatch calls this driver and does not
+reject that fallback.
+
+The `physical_backend` metrics label identifies the selected backend
+enum, not successful physical MMIO access. FLOW-015 also reports
+`deterministic_simulation_generator` as its syndrome source.
+
+Therefore, physical hardware execution is not demonstrated by the
+available evidence. The historical FLOW-015 metrics do not expose
+`is_emulated`, so the exact register mode used by that historical run
+cannot be confirmed retrospectively.

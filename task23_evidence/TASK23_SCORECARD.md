@@ -101,3 +101,24 @@ testing-phase provenance and calibration timing.
 - Evidence log: `task23_evidence/flow_005_r2d2_delivery.log`
 - What it verifies: fitted 21-parameter noise-model theta is passed to the R2D2 controller, with bit-for-bit equality checked by the test.
 - Interpretation: controller input delivery is verified. Tirtha confirms theta_21 is the expected calibration output. Calibration-shot count and calibration-specific runtime remain unverified.
+
+## 7. Physical-backend access audit
+
+- The current Codespaces environment has `/dev/mem`, but the active user
+  cannot read or write it.
+- `wrd_open()` attempts `open("/dev/mem", O_RDWR | O_SYNC)`.
+- If that open fails, the driver sets `is_emulated = 1` and initializes
+  the in-memory `sim_regs` register bank.
+- If memory mapping fails, the driver follows the same emulation fallback.
+- `avid_hal_open()` dispatches the physical backend to this driver and
+  does not itself reject the emulation fallback.
+- The metrics backend label reflects the selected backend enum; it does
+  not establish that physical MMIO was successfully mapped.
+- The held-out metrics identify the syndrome source as
+  `deterministic_simulation_generator`.
+
+Conclusion: physical hardware execution is not demonstrated. The current
+Codespaces environment is expected to use emulated registers when this
+physical-backend path is opened. The historical FLOW-015 metrics do not
+record `is_emulated`, so the exact register mode of that historical run
+cannot be established retrospectively.
