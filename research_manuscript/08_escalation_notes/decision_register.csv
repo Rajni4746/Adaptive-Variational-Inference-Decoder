@@ -1,0 +1,10 @@
+Decision_ID,Related_Issue_ID,Decision_Required,Proposed_Reviewer,Status,Reviewer_Response
+D001,I001,Approve revised identifiability claim scope,Supervisor,PENDING,PENDING
+D002,I002,Review adverse hot-single results,Supervisor,PENDING,PENDING
+D003,I003,Review scheduler correction and rerun requirements,Technical Lead,PENDING,PENDING
+D004,I004,Approve replay claim restrictions,Verification Lead,PENDING,PENDING
+D005,I005,Confirm simulation and hardware claim boundaries,Hardware Lead,PENDING,PENDING
+D006,I008;I015,Review timing and environment discrepancies,Verification Lead,PENDING,PENDING
+D007,I011,Confirm Task 29 audit acceptance,Project Lead,PENDING,PENDING
+D008,I017,Approve internal report citation permissions,Supervisor,PENDING,PENDING
+D009,I014,Approve final manuscript and publication package,Supervisor,PENDING,PENDING
