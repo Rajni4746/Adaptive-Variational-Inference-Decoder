@@ -46,7 +46,7 @@
 
 ## 4. Manuscript Requirements
 
-- [ ] Review three evidence entries not explicitly cited
+- [ ] Review all evidence-to-manuscript mappings
 - [ ] Complete bibliographic metadata
 - [ ] Insert approved figures
 - [ ] Complete figure captions
@@ -62,7 +62,8 @@
 - [ ] Review Git changes
 - [ ] Commit manuscript package
 - [ ] Push manuscript branch
-- [ ] Create pull request
+- [x] Existing pull request #2 created
+- [ ] Push latest V2 updates to pull request #2
 - [ ] Obtain supervisor review
 - [ ] Obtain publication approval
 
@@ -71,3 +72,21 @@
 Internal review package: PREPARED.
 Scientific readiness: CONDITIONAL.
 Publication readiness: NOT APPROVED.
+
+
+## Latest V2 Update
+
+- [x] Latest V2 evidence snapshots collected
+- [x] Source register expanded
+- [x] Evidence ledger expanded
+- [x] Latest figure artifact register prepared
+- [x] Seven additional snapshot identities verified
+- [x] Archived soak verdict recorded
+- [x] Consolidated issue tracker updated
+- [x] Escalation notes updated
+- [x] Manuscript revised
+- [x] Section source map updated
+- [ ] Final cross-reference validation
+- [ ] Review six PNG identity discrepancies
+- [ ] Approve archived evidence sharing
+- [ ] Obtain scientific and publication approval

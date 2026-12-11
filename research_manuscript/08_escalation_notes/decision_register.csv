@@ -8,3 +8,8 @@ D006,I008;I015,Review timing and environment discrepancies,Verification Lead,PEN
 D007,I011,Confirm Task 29 audit acceptance,Project Lead,PENDING,PENDING
 D008,I017,Approve internal report citation permissions,Supervisor,PENDING,PENDING
 D009,I014,Approve final manuscript and publication package,Supervisor,PENDING,PENDING
+D010,I019,Reconcile stationary temporal and S4 identifiability definitions,Supervisor,PENDING,PENDING
+D011,I020,Reconcile hot-single degradation with TOST equivalence,Supervisor,PENDING,PENDING
+D012,I021;I022,Correct C9 LER narrative and reconcile F10 confidence intervals,Research Lead,PENDING,PENDING
+D013,I023,Approve version-specific experimental classification,Technical Lead,PENDING,PENDING
+D014,I024,Review individual verdicts and archived run provenance,Verification Lead,PENDING,PENDING

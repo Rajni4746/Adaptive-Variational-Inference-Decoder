@@ -18,13 +18,13 @@ and must not be treated as publication-approved.
 
 ## 2. Completed Activities
 
-- Source register containing six documents.
-- Evidence ledger containing 25 entries.
+- Source register containing 17 sources.
+- Evidence ledger containing 45 entries.
 - Figure ledger containing 19 entries.
 - Reference register containing 26 entries.
 - Initial BibTeX bibliography.
-- Consolidated issue tracker containing 18 issues.
-- Reproducibility manifest containing two artifacts.
+- Consolidated issue tracker containing 25 issues.
+- Reproducibility manifest containing nine manifest entries.
 - Artifact discrepancy and reconciliation report.
 
 ## 3. Verified Artifact Findings
@@ -161,3 +161,39 @@ Scientific issue resolution: PENDING.
 Full experimental reproducibility: PENDING.
 Supervisor review: PENDING.
 Publication approval: PENDING.
+
+
+## 11. Latest V2 Evidence Update
+
+Archived snapshot: 55cd8a4.
+Reported soak execution commit: d79a3e9.
+
+- Statistical acceptance P1-P7: reported PASS.
+- Independent recheck: 6600/6600 count parity.
+- T1, T2, T3 and T5 archived verdicts: PASS.
+- Long-horizon native RTL soak: 31.14 minutes.
+- Simulated rounds: 2,916,352.
+- RTL cycles: 83,369,740.
+- Commit requests and acknowledgements: 11,209 each.
+- Soak invariants: all passed.
+- Latest V2 PNG artifacts registered: 24.
+- Main PNG identity mismatches: 6/6.
+- Additional reviewer decisions D010-D014: pending.
+
+## 12. Additional Review Requirements
+
+- I019: Reconcile identifiability definitions.
+- I020: Reconcile adverse hot-single and TOST results.
+- I021: Correct the C9 lowest-LER narrative.
+- I022: Reconcile F10 confidence intervals.
+- I023: Separate V0/V1/V2 evidence.
+- I024: Complete archived run provenance review.
+- I025: Resolve PNG version discrepancies.
+
+T2 PASS documents scheduler starvation and does
+not establish that the defect has been corrected.
+
+Archived verification results do not establish
+physical FPGA deployment or independent reproduction.
+
+Final scientific and publication approval remain pending.

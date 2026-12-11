@@ -1,6 +1,4 @@
-# AVID: An Uncertainty-Aware Dual-Timescale Adaptive
-# Decoder for Quantum Error Correction under
-# Non-Stationary and Spatially Correlated Noise
+# AVID: An Uncertainty-Aware Dual-Timescale Adaptive Decoder for Quantum Error Correction under Non-Stationary and Spatially Correlated Noise
 
 **Document status:** Consolidated research draft
 
@@ -46,6 +44,13 @@ The results establish conditional benefits of adaptive
 decoding within the evaluated simulation configurations.
 Physical FPGA deployment and full circuit-level
 scalability remain unverified.
+
+The subsequent V2 statistical acceptance report records
+successful P1-P7 acceptance checks. An archived native RTL
+soak experiment reports 2,916,352 simulated rounds with
+all recorded invariants satisfied. These findings extend
+the simulation evidence without establishing physical
+hardware deployment or universal adaptive robustness.
 
 ## Keywords
 
@@ -174,6 +179,18 @@ Evidence: E004.
 
 Candidate figures: F004, F011, F012, F015.
 
+The latest statistical acceptance report classifies
+12 of 21 parameters as identifiable using its specified
+leverage criterion. This classification must not be
+equated with the structural rank-nine stationary
+observation model. Temporal observation ranks also
+depend on the experimental construction.
+
+Reconciliation of these definitions remains necessary.
+
+Evidence: E004, E031.
+Review issue: I019.
+
 ### 3.5 Logical Error Reference
 
 Let P(s,l) denote the joint probability of syndrome
@@ -273,6 +290,21 @@ the corresponding source experiments.
 
 Training, calibration and testing partitions must
 be documented separately for each experiment.
+
+### 5.1 Version-Specific Experimental Evidence
+
+Offline V0/V1 model experiments, historical V1
+dual-emulator experiments and V2 system evaluations
+are treated as distinct evidence categories.
+
+The latest statistical acceptance protocol reports
+48 trials per condition using post-freeze seeds
+greater than or equal to 50001.
+
+The T3 verification verdict reports disjoint
+calibration and evaluation seeds for its protocol.
+
+Evidence: E028, E036, E043.
 
 ## 6. Results
 
@@ -410,6 +442,81 @@ Evidence: E023.
 
 Candidate figure: F007.
 
+### 6.8 Latest V2 Statistical Acceptance
+
+The archived statistical acceptance report records
+PASS outcomes for P1-P7.
+
+The reported S2 comparison between C0 and C2
+includes the following relative LER reductions:
+
+| Confirmatory condition | Relative reduction |
+|---|---:|
+| Drift | 27.75% |
+| Correlated noise | 60.85% |
+| Readout noise | 19.19% |
+| Abrupt switch | 16.89% |
+| Periodic drift | 28.30% |
+| Held-out pairs | 40.82% |
+
+The exact configuration definitions and raw statistical
+results require final evidence-to-claim review.
+
+Evidence: E027, E028, E029.
+
+### 6.9 Equivalence and Adverse-Scenario Evaluation
+
+The latest S3 report records equivalence outcomes
+for stationary, zero-drift, no-calibration,
+post-convergence and adverse hot-single conditions.
+
+For the adverse hot-single comparison, the reported
+difference is 0.00037 within the specified equivalence
+margin of plus or minus 0.006.
+
+This protocol-specific result does not invalidate
+earlier matched-single degradation findings.
+Differences in calibration, controller configuration
+and experimental design require reconciliation.
+
+Evidence: E009, E030.
+Review issue: I020.
+
+### 6.10 Version-Specific Controller Evaluation
+
+The Task 26 report distinguishes offline V0/V1
+model evidence from V2 system experiments.
+
+The offline comparison reports a 1.245% relative
+LER reduction for R2D2 against the memoryless
+baseline. Statistical superiority is not established.
+
+The V2 held-out 5000-round evaluation reports
+relative reductions of 50.2% for joint_dp_proj
+and 49.0% for R2D2 against static decoding.
+
+These results do not independently establish
+superiority of recurrent reinforcement learning.
+
+Evidence: E036, E037, E038, E040.
+
+### 6.11 Statistical Reporting Discrepancies
+
+The C9 publication gate table reports LER values
+of 0.06192 for MLE and 0.06509 for AVID V2.
+The accompanying lowest-LER claim for AVID V2
+therefore requires correction.
+
+The latest publication gate reports an F10
+relative reduction of 17.19%, with interval bounds
+of 13.23% to 21.10% in reduction notation.
+The original manuscript reports 13.21% to 20.99%.
+
+Both source-specific intervals are retained pending
+reconciliation of statistical procedures and versions.
+
+Review issues: I021, I022.
+
 ## 7. Independent Validation and Failure Modes
 
 ### 7.1 Syndrome Aliasing
@@ -446,6 +553,29 @@ unsupported replay accuracy claims.
 
 Evidence: E022.
 
+### 7.4 Latest Independent Verification
+
+The archived independent recheck reports matching
+failure counts and weight-bank commit counts across
+6600 stored experiment runs.
+
+This establishes reported count parity for the
+rechecked configurations, not complete output identity
+or independent evaluation on new seeds.
+
+| Verification test | Archived verdict |
+|---|---|
+| T1: Alias trap verification | PASS |
+| T2: Scheduler delay verification | PASS |
+| T3: Calibration verification | PASS |
+| T5: RTL invariant verification | PASS |
+
+T2 acceptance includes successful documentation
+of scheduler starvation at excessive commit delays.
+It does not establish correction of the defect.
+
+Evidence: E032, E033, E041-E044.
+
 ## 8. Reproducibility and Artifact Verification
 
 The consolidation process examined publication
@@ -481,6 +611,58 @@ algorithmic speedup.
 Artifact identity verification does not establish
 full independent experimental reproducibility.
 
+### 8.1 Long-Horizon Native RTL Simulation
+
+The archived soak experiment reports:
+
+| Metric | Result |
+|---|---:|
+| Wall-clock duration | 31.14 minutes |
+| Simulated rounds | 2,916,352 |
+| RTL cycles | 83,369,740 |
+| Reconciled segments | 178/178 |
+| Commit requests | 11,209 |
+| Commit acknowledgements | 11,209 |
+| Rejected transactions | 0 |
+| Dropped events | 0 |
+| Recorded invariants | All passed |
+| Verilator version | 5.020 |
+
+Execution commit:
+d79a3e90774d63bc5aa344ee53c479fcda93774f
+
+Run identifier:
+avid_soak_20261210T110717Z_d79a3e90
+
+Archived evidence snapshot:
+55cd8a437b7611155b8f2f10e42a8dba4bf7ebac
+
+The execution commit is distinct from the commit
+used to archive the evidence.
+
+The reported results concern native RTL simulation
+and do not establish physical FPGA reliability.
+
+Evidence: E045.
+
+### 8.2 Latest V2 Artifact Registration
+
+The latest figure register records 24 PNG artifacts.
+Six main figures differ byte-wise from their earlier
+local PNG counterparts.
+
+The original verified PDF artifacts are preserved.
+Scientific content equivalence, generation scripts
+and raw-data mappings remain under review.
+
+The updated reproducibility manifest contains nine
+entries, including seven verified archived snapshots.
+
+Snapshot identity verification does not constitute
+an independent scientific rerun.
+
+Review issue: I025.
+
 ## 9. Discussion
 
 The consolidated evidence indicates that adaptive
@@ -504,6 +686,15 @@ and estimator-only adaptation also motivates
 further investigation of the controller's
 independent contribution.
 
+The latest statistical and long-horizon verification
+results strengthen the reported simulation evidence.
+However, protocol-specific acceptance must remain
+distinct from universal performance guarantees.
+
+The differences between structural identifiability,
+parameter recovery and temporal observations require
+explicit methodological reconciliation.
+
 ## 10. Limitations
 
 The following limitations remain relevant:
@@ -522,6 +713,14 @@ The following limitations remain relevant:
 
 The consolidated issue tracker contains detailed
 corrective actions and proposed publication gates.
+
+Additional review requirements include reconciliation
+of hot-single equivalence results, C9 performance
+claims, F10 confidence intervals, version-specific
+experimental evidence and regenerated figure artifacts.
+
+The archived acceptance verdicts do not close these
+scientific or publication review issues.
 
 ## 11. Conclusion
 
@@ -546,6 +745,14 @@ The current evidence supports a qualified
 simulation-based research contribution rather
 than a universal adaptive-decoding or physical
 hardware performance claim.
+
+The latest archived statistical acceptance,
+independent verification and long-horizon native
+RTL simulation results provide additional evidence
+within their evaluated protocols.
+
+Final scientific interpretation remains conditional
+on resolution of the consolidated review issues.
 
 ## Data and Code Availability
 

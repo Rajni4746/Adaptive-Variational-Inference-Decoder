@@ -121,3 +121,19 @@ Full scientific validation: PENDING.
 Publication approval: PENDING.
 
 This conclusion supersedes earlier pending comparison statuses.
+
+## Latest V2 PNG Artifact Comparison
+
+Archived snapshot: 55cd8a437b7611155b8f2f10e42a8dba4bf7ebac
+
+- Latest PNG artifacts registered: 24.
+- Main PNG artifacts compared: 6.
+- Byte-level identity mismatches: 6.
+- Original verified PDF artifacts remain preserved.
+- Scientific content equivalence remains unverified.
+- Figure generation scripts require review.
+
+Related issue: I025.
+
+PNG hash differences alone do not establish changes
+in scientific results.

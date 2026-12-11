@@ -84,3 +84,25 @@ Publication approval: PENDING.
 
 This package is intended for internal technical review
 and is not a publication-approved manuscript.
+
+
+## Latest V2 Consolidation Update
+
+- Registered sources: 17
+- Evidence entries: 45
+- Original figure ledger entries: 19
+- Latest V2 figure artifacts: 24
+- Reference entries: 26
+- Consolidated issues: 25
+- Reproducibility manifest entries: 9
+- Reviewer decisions: 14
+- Revised manuscript: 2851 words
+
+Archived snapshot: 55cd8a4.
+Soak execution commit: d79a3e9.
+
+The latest archived statistical acceptance and
+long-horizon simulation results have been integrated.
+
+Scientific review, independent reproduction,
+figure approval and publication approval remain pending.
