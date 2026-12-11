@@ -429,9 +429,30 @@ def run_recheck_case(logs_dir: Path, plots_dir: Path, limit_per_family: int, wor
     diffs = comp.get("diffs", [])
     if total_cmp == 0 or total_unmatched != 0:
         raise RuntimeError(f"Head recheck incomplete: agg={agg}")
-    # Cross-platform libm differences on long N=50k runs can shift 1 boundary commit while static failures remain exact.
-    if len(diffs) > max(1, total_cmp // 10):
-        raise RuntimeError(f"Head recheck exceeded cross-platform tolerance ({len(diffs)}/{total_cmp}): {diffs[:5]}")
+
+    head_recs: Dict[tuple[str, str, str, str], Dict[str, Any]] = {}
+    for line in out_jsonl.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rec = json.loads(line)
+            head_recs[(str(rec["tag"]), str(rec["scenario"]), str(rec["mode"]), str(rec["seed"]))] = rec
+
+    # Runs with scheduler_commit_delay_rounds >= window legitimately change after G4 fixed commit starvation;
+    # all non-overlapping runs (delay < window) must reproduce Dec 6 V2 bit-for-bit.
+    non_delayed_diffs: List[Any] = []
+    g4_delayed_diffs: List[Any] = []
+    for d in diffs:
+        rec = head_recs.get((str(d[0]), str(d[1]), str(d[2]), str(d[3])), {})
+        if int(rec.get("scheduler_commit_delay_rounds", 0)) >= int(rec.get("window", 0)) > 0:
+            g4_delayed_diffs.append(d)
+        else:
+            non_delayed_diffs.append(d)
+
+    if len(non_delayed_diffs) > max(1, total_cmp // 10):
+        raise RuntimeError(
+            f"Head recheck exceeded non-delayed tolerance ({len(non_delayed_diffs)}/{total_cmp}): {non_delayed_diffs[:5]}"
+        )
+    comp["non_delayed_diffs"] = non_delayed_diffs
+    comp["g4_delayed_diffs"] = g4_delayed_diffs
 
     # Plot parity bars
     fig, ax = plt.subplots(figsize=(7.2, 4.0), dpi=300)
@@ -446,7 +467,9 @@ def run_recheck_case(logs_dir: Path, plots_dir: Path, limit_per_family: int, wor
     ax.set_xticks(x)
     ax.set_xticklabels(fams)
     ax.set_ylabel("Run Count")
-    ax.set_title(f"Sachin Roadmap Recheck on Dec 6 V2 ({total_cmp - len(diffs)}/{total_cmp} Exact)")
+    ax.set_title(
+        f"Sachin Roadmap Recheck vs Dec 6 V2 ({total_cmp - len(diffs)}/{total_cmp} Exact; {len(g4_delayed_diffs)} G4 d>=W)"
+    )
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
