@@ -1,0 +1,25 @@
+$ python3 /home/tirthahaque/avid_rc_gate/verification/sachin/roadmap/reverify/compare_head.py
+[exit=0]
+--- STDOUT ---
+new runs 48 failed 0
+family: compared / failures identical / commit counts identical / unmatched
+  R1: 12 / 12 / 12 / 0
+  R2: 12 / 12 / 12 / 0
+  R3: 12 / 7 / 7 / 0
+  R7: 12 / 5 / 5 / 0
+differences: 12
+   ('R3_N60_d1500', 'burst_len', 'avid_r2d2', 2032, (163, 163, 1), (193, 163, 6))
+   ('R3_N5000_d1500', 'burst_len', 'avid_r2d2', 2027, (582, 582, 1), (452, 582, 37))
+   ('R3_N20000_d1500', 'burst_len', 'avid_r2d2', 2032, (1939, 1939, 1), (1118, 1939, 94))
+   ('R7_W256_d258', 'burst_len', 'joint_dp_proj', 2030, (323, 434, 2), (236, 434, 23))
+   ('R7_W256_d300', 'burst_len', 'joint_dp_proj', 2027, (405, 405, 3), (263, 405, 21))
+   ('R7_W256_d511', 'burst_len', 'joint_dp_proj', 2029, (290, 431, 4), (266, 431, 20))
+   ('R7_W256_d768', 'burst_len', 'joint_dp_proj', 2026, (428, 428, 1), (285, 428, 21))
+   ('R7_W512_d520', 'burst_len', 'joint_dp_proj', 2027, (405, 405, 1), (266, 405, 12))
+   ('R3_N50000_d1500', 'burst_len', 'avid_r2d2', 2027, (4539, 4539, 1), (2395, 4539, 56))
+   ('R7_W512_d1024', 'burst_len', 'joint_dp_proj', 2029, (431, 431, 1), (302, 431, 11))
+   ('R3_N50000_d256', 'burst_len', 'joint_dp_proj', 2029, (2213, 4461, 195), (2178, 4461, 194))
+   ('R7_W1024_d1026', 'burst_len', 'joint_dp_proj', 2028, (411, 411, 1), (288, 411, 6))
+
+--- STDERR ---
+

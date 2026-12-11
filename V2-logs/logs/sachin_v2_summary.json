@@ -1,0 +1,477 @@
+{
+  "case": "all",
+  "results": {
+    "exact_and_selftest": {
+      "exact_model_passed": true,
+      "selftest_passed": true
+    },
+    "t1": {
+      "overall": "PASS",
+      "checks": [
+        [
+          "C1 same histogram",
+          "PASS",
+          "exact model: max |dP(s)| = 2.2e-16 (limit 1e-9)"
+        ],
+        [
+          "C2 truth scoring",
+          "PASS",
+          "scoring sources ['generator_truth']"
+        ],
+        [
+          "C3 static LER correlated_noise",
+          "PASS",
+          "measured 8.795% vs exact 8.828% (z = -0.4, limit 4)"
+        ],
+        [
+          "C3 static LER alias_single_hot_matched",
+          "PASS",
+          "measured 3.180% vs exact 3.273% (z = -1.7, limit 4)"
+        ],
+        [
+          "C4 pair gain joint_dp_proj",
+          "PASS",
+          "-49.4% [-51.2, -47.5], rule: upper CI < -30%, n = 25"
+        ],
+        [
+          "C4 pair gain avid_r2d2",
+          "PASS",
+          "-49.9% [-51.4, -48.3], rule: upper CI < -30%, n = 25"
+        ],
+        [
+          "C5 single harm joint_dp_proj",
+          "PASS",
+          "+205.5% [+196.0, +214.3], rule: lower CI > +100%, n = 25"
+        ],
+        [
+          "C5 single harm avid_r2d2",
+          "PASS",
+          "+209.7% [+199.6, +219.8], rule: lower CI > +100%, n = 25"
+        ]
+      ]
+    },
+    "t2_fixed": {
+      "overall": "PASS",
+      "checks": [
+        [
+          "W=256 D=0 commits normal",
+          "PASS",
+          "commits 38-41 of 43 epochs (need >= 22)"
+        ],
+        [
+          "W=256 D=256 commits normal",
+          "PASS",
+          "commits 37-40 of 43 epochs (need >= 22)"
+        ],
+        [
+          "W=256 D=257 commits land (fixed)",
+          "PASS",
+          "commits 37-40 (need >= 35 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=256 D=512 commits land (fixed)",
+          "PASS",
+          "commits 37-39 (need >= 35 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=256 D=769 commits land (fixed)",
+          "PASS",
+          "commits 36-38 (need >= 33 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=256 D=1500 commits land (fixed)",
+          "PASS",
+          "commits 33-36 (need >= 31 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=256 D=5000 commits land (fixed)",
+          "PASS",
+          "commits 23-24 (need >= 17 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=1024 D=0 commits normal",
+          "PASS",
+          "commits 11-11 of 10 epochs (need >= 5)"
+        ],
+        [
+          "W=1024 D=1024 commits normal",
+          "PASS",
+          "commits 10-10 of 10 epochs (need >= 5)"
+        ],
+        [
+          "W=1024 D=1025 commits land (fixed)",
+          "PASS",
+          "commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=1024 D=1500 commits land (fixed)",
+          "PASS",
+          "commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=1024 D=2048 commits land (fixed)",
+          "PASS",
+          "commits 9-9 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=1024 D=3073 commits land (fixed)",
+          "PASS",
+          "commits 8-8 (need >= 6 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ],
+        [
+          "W=1024 D=5000 commits land (fixed)",
+          "PASS",
+          "commits 7-7 (need >= 5 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+        ]
+      ]
+    },
+    "t3": {
+      "overall": "PASS",
+      "checks": [
+        [
+          "C1 truth scoring",
+          "PASS",
+          "scoring sources ['generator_truth']"
+        ],
+        [
+          "C2 calibration seeds disjoint",
+          "PASS",
+          "recorded and different from every evaluation seed"
+        ],
+        [
+          "C3 static LER heldout_alias_single_08",
+          "PASS",
+          "measured 4.418% vs exact 4.527% (z = -1.5, limit 4)"
+        ],
+        [
+          "C3 static LER heldout_multi_pair_12_67",
+          "PASS",
+          "measured 15.547% vs exact 15.455% (z = +0.7, limit 4)"
+        ],
+        [
+          "C4 heldout_alias_single_08 joint_dp_proj",
+          "PASS",
+          "-63.9% [-69.2, -56.1] (98.75% interval), rule upper < 0, n = 20"
+        ],
+        [
+          "C4 heldout_alias_single_08 avid_r2d2",
+          "PASS",
+          "-40.2% [-44.3, -35.6] (98.75% interval), rule upper < 0, n = 20"
+        ],
+        [
+          "C4 heldout_multi_pair_12_67 joint_dp_proj",
+          "PASS",
+          "-5.8% [-9.4, -2.3] (98.75% interval), rule upper < +2%, n = 20"
+        ],
+        [
+          "C4 heldout_multi_pair_12_67 avid_r2d2",
+          "PASS",
+          "-5.2% [-8.8, -1.8] (98.75% interval), rule upper < +2%, n = 20"
+        ]
+      ]
+    },
+    "t4": {
+      "overall": "PASS",
+      "checks": [
+        [
+          "C1 replayed the intended file",
+          "PASS",
+          "every record carries the file hash (compare with the jobs list)"
+        ],
+        [
+          "C2 sidecar scoring",
+          "PASS",
+          "static LER 8.998% vs exact 8.828% (z = +1.7, limit 4, n=81920)"
+        ],
+        [
+          "C3 zeros refused",
+          "PASS",
+          "all 40 runs refused to score"
+        ],
+        [
+          "C3 seqno refused",
+          "PASS",
+          "all 40 runs refused to score"
+        ]
+      ]
+    },
+    "t5_rtl_and_invariants": {
+      "overall": "PASS",
+      "checks": [
+        [
+          "I1 hw_epoch monotone, +1 max",
+          "PASS",
+          "0 of 24 traced runs violate it"
+        ],
+        [
+          "I2 checksum chain",
+          "PASS",
+          "0 unaccounted weight changes (checksum changed with no epoch advance); 642 changes are explained by a commit landing between epochs, which the trace does not record"
+        ],
+        [
+          "I3 landed commits counted",
+          "PASS",
+          "0 of 24 traced runs: weight_bank_commits differs from the final hw_epoch by more than the commits that can land after the last trace entry"
+        ],
+        [
+          "I4 silent failure flagged",
+          "PASS",
+          "no run lost all its commits"
+        ],
+        [
+          "I5 RTL equals reference",
+          "PASS",
+          "0 of 12 paired runs differ"
+        ],
+        [
+          "I6 core cycles K=3",
+          "PASS",
+          "values [17.0]"
+        ]
+      ]
+    },
+    "f10": {
+      "n": 24,
+      "total_rtl_cycles": 6282048,
+      "mean_ler": {
+        "static": 0.06712239583333333,
+        "memoryless": 0.06650390625000001,
+        "avid_v2": 0.055582682291666664,
+        "oracle": 0.042919921874999996
+      },
+      "passed": true
+    },
+    "task25": {
+      "runs": 40
+    },
+    "recheck": {
+      "agg": {
+        "R1": [
+          12,
+          12,
+          12,
+          0
+        ],
+        "R2": [
+          12,
+          12,
+          12,
+          0
+        ],
+        "R3": [
+          12,
+          7,
+          7,
+          0
+        ],
+        "R7": [
+          12,
+          5,
+          5,
+          0
+        ]
+      },
+      "diffs": [
+        [
+          "R3_N60_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2032",
+          "(163, 163, 1)",
+          "(193, 163, 6)"
+        ],
+        [
+          "R3_N5000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2027",
+          "(582, 582, 1)",
+          "(452, 582, 37)"
+        ],
+        [
+          "R3_N20000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2032",
+          "(1939, 1939, 1)",
+          "(1118, 1939, 94)"
+        ],
+        [
+          "R7_W256_d258",
+          "burst_len",
+          "joint_dp_proj",
+          "2030",
+          "(323, 434, 2)",
+          "(236, 434, 23)"
+        ],
+        [
+          "R7_W256_d300",
+          "burst_len",
+          "joint_dp_proj",
+          "2027",
+          "(405, 405, 3)",
+          "(263, 405, 21)"
+        ],
+        [
+          "R7_W256_d511",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(290, 431, 4)",
+          "(266, 431, 20)"
+        ],
+        [
+          "R7_W256_d768",
+          "burst_len",
+          "joint_dp_proj",
+          "2026",
+          "(428, 428, 1)",
+          "(285, 428, 21)"
+        ],
+        [
+          "R7_W512_d520",
+          "burst_len",
+          "joint_dp_proj",
+          "2027",
+          "(405, 405, 1)",
+          "(266, 405, 12)"
+        ],
+        [
+          "R3_N50000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2027",
+          "(4539, 4539, 1)",
+          "(2395, 4539, 56)"
+        ],
+        [
+          "R7_W512_d1024",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(431, 431, 1)",
+          "(302, 431, 11)"
+        ],
+        [
+          "R3_N50000_d256",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(2213, 4461, 195)",
+          "(2178, 4461, 194)"
+        ],
+        [
+          "R7_W1024_d1026",
+          "burst_len",
+          "joint_dp_proj",
+          "2028",
+          "(411, 411, 1)",
+          "(288, 411, 6)"
+        ]
+      ],
+      "non_delayed_diffs": [],
+      "g4_delayed_diffs": [
+        [
+          "R3_N60_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2032",
+          "(163, 163, 1)",
+          "(193, 163, 6)"
+        ],
+        [
+          "R3_N5000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2027",
+          "(582, 582, 1)",
+          "(452, 582, 37)"
+        ],
+        [
+          "R3_N20000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2032",
+          "(1939, 1939, 1)",
+          "(1118, 1939, 94)"
+        ],
+        [
+          "R7_W256_d258",
+          "burst_len",
+          "joint_dp_proj",
+          "2030",
+          "(323, 434, 2)",
+          "(236, 434, 23)"
+        ],
+        [
+          "R7_W256_d300",
+          "burst_len",
+          "joint_dp_proj",
+          "2027",
+          "(405, 405, 3)",
+          "(263, 405, 21)"
+        ],
+        [
+          "R7_W256_d511",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(290, 431, 4)",
+          "(266, 431, 20)"
+        ],
+        [
+          "R7_W256_d768",
+          "burst_len",
+          "joint_dp_proj",
+          "2026",
+          "(428, 428, 1)",
+          "(285, 428, 21)"
+        ],
+        [
+          "R7_W512_d520",
+          "burst_len",
+          "joint_dp_proj",
+          "2027",
+          "(405, 405, 1)",
+          "(266, 405, 12)"
+        ],
+        [
+          "R3_N50000_d1500",
+          "burst_len",
+          "avid_r2d2",
+          "2027",
+          "(4539, 4539, 1)",
+          "(2395, 4539, 56)"
+        ],
+        [
+          "R7_W512_d1024",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(431, 431, 1)",
+          "(302, 431, 11)"
+        ],
+        [
+          "R3_N50000_d256",
+          "burst_len",
+          "joint_dp_proj",
+          "2029",
+          "(2213, 4461, 195)",
+          "(2178, 4461, 194)"
+        ],
+        [
+          "R7_W1024_d1026",
+          "burst_len",
+          "joint_dp_proj",
+          "2028",
+          "(411, 411, 1)",
+          "(288, 411, 6)"
+        ]
+      ]
+    }
+  },
+  "main_v2_collection": {
+    "copied_main_logs_and_reports": 29,
+    "copied_main_plots": 18
+  }
+}

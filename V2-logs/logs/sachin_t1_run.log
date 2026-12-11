@@ -1,0 +1,7 @@
+$ python3 /home/tirthahaque/avid_rc_gate/verification/sachin/roadmap/pipeline_tests/adapter_daemon.py /home/tirthahaque/avid_rc_gate/V2-logs/logs/work_t1/t1.jobs.json /home/tirthahaque/avid_rc_gate/V2-logs/logs/work_t1/t1.results.jsonl --repo /home/tirthahaque/avid_rc_gate --workers 4
+[exit=0]
+--- STDOUT ---
+150 records written, 0 failed, pipeline_commit 818db2c
+
+--- STDERR ---
+

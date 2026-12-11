@@ -1,148 +1,190 @@
-# AVID: Adaptive Variational Inference Decoder for Real-Time Quantum Error Correction
+# AVID — End-to-End 5-Layer Orchestration, Reproducibility & Latest Results
 
-**AVID** is a hardware/software co-designed real-time quantum error correction (QEC) decoding architecture for the rotated $d=3$ CSS surface code (`[[9, 1, 3]]`). It pairs a deterministic `250 MHz` SystemVerilog Min-Sum Belief Propagation + OSD-0 fast path (`firmware/rtl/`) with a causal two-pass 16-state Joint-DP L-BFGS estimator (`software/src/`) and a Python-trained 64-unit Dueling LSTM R2D2 controller (`training/`, `deployment/cpp/`, `checkpoints/r2d2_v1_trained.bin`, `19,744` parameters = `19.28 KB` `int8` / `77.12 KB` `fp32`).
+**Adaptive Variational Inference Decoder (AVID)** is an uncertainty-aware, dual-timescale adaptive decoding architecture for the rotated $[[9,1,3]]$ Calderbank–Shor–Steane (CSS) surface code under non-stationary and spatially correlated ($ZZ$ crosstalk, telegraph TLS, burst, and readout-dropout) noise.
 
-> **Scope Note (Code-Capacity & Phenomenological Readout vs. Multi-Round Circuit-Level Fault Tolerance)**: In V1, the primary 10-scenario hardware-in-the-loop suite evaluates single-round code-capacity syndrome extraction with nearest-neighbour correlated crosstalk ($Z_i Z_j / X_i X_j$), non-stationary drift, and transient bursts (`1,536` rounds per scenario, resampling physical faults each round), while `heldout_phenomenological_readout` adds $1.5\%$ syndrome measurement bit-flip errors (`Benchmark-Eval/V1_Scientific_Evaluation/heldout_noise/`). Full $d$-round spacetime decoding over circuit-level detector graphs is scoped for V2.
+This branch (`AVID_EPJ_Patches`) hosts the complete **synthesizable `250 MHz` SystemVerilog RTL decoder (`aa_qec_top`)**, the **closed-loop full-system zero-skip 13-stage publication-gate suite, VCD waveforms, tables & 300-DPI figures (`research_tests/results/`, `V2-logs/`)**, the **canonical test suites (`simulation/tests/`, `tests/`, `research_tests/`, `verification/sachin/roadmap/`)**, and the **unified end-to-end runners (`run_publication_gate.sh`, `run_end_to_end.sh`, `run_scripts/`)**.
 
----
-
-## 1. Declared Hardware Targets (V1 Emulation vs. V2 Physical Scope)
-
-To avoid conflating pre-silicon emulation targets with future physical board deployments, AVID declares explicit platform identities (see [`architecture/hardware/target_platforms.yaml`](architecture/hardware/target_platforms.yaml)):
-
-| Scope | Target Platform | Processing System (PS) | Programmable Logic (PL) | Verification Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **V1 Primary Emulation Target** | **Xilinx Zynq-7020 SoC (`xc7z020clg484-1`)** | Dual-core **ARM Cortex-A9** (`ARMv7-A`, `arm-linux-gnueabihf-g++ -mcpu=cortex-a9` + `qemu-arm -cpu cortex-a9`) | Artix-7 FPGA fabric @ `250 MHz` (`4.0 ns`) simulated via native **`Verilator 5.020`** (`verilator_c++_rtl`) | **Implemented & Verified** (`avid_v1_integration_20261110_204636_s2026`) |
-| **V1 Secondary Compatibility Build** | **ARM64 Linux Guest (`aarch64`)** | `aarch64-linux-gnu-g++` + `qemu-aarch64-static` | Same Verilator RTL bridge | **Implemented & Verified** (`avid_v1_full_benchmark_20261105_223251_s777`) |
-| **V2 Intended Physical Target** | **Xilinx Zynq UltraScale+ MPSoC (`ZCU104` `xczu7ev` / `Kria K26` `xck26`)** | Quad-core **ARM Cortex-A53** (`ARMv8-A` @ `1.2 GHz`) | UltraScale+ FPGA fabric @ `250 MHz` | **Planned V2 Physical Board Scope** |
+- **Current Frozen Tag / Verified Clean Gate (`C_code` -> `C_results`):** `avid-v2-s1-s8-sachin-pr20-2026-12-10` (`d79a3e9` -> `cab84bf`, merged cleanly on `AVID_EPJ_Patches`)
+- **Frozen R2D2 V2 Checkpoint (`310,720 B`) SHA-256:** `4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da`
+- **Publication Gate Report:** [`research_tests/results/AVID_Publication_Gate_Report.md`](research_tests/results/AVID_Publication_Gate_Report.md)
+- **Statistical & Confirmatory S1–S8 Reports:** [`research_tests/results/reports/AVID_Statistical_Report.md`](research_tests/results/reports/AVID_Statistical_Report.md), [`research_tests/results/reports/AVID_Statistical_Acceptance_Report.md`](research_tests/results/reports/AVID_Statistical_Acceptance_Report.md), [`research_tests/results/tables/campaign_statistical_table.csv`](research_tests/results/tables/campaign_statistical_table.csv)
+- **End-to-End Runner & V2 Archive Index:** [`run_scripts/README.md`](run_scripts/README.md), [`V2-logs/v2_logs_manifest.json`](V2-logs/v2_logs_manifest.json)
+- **Dedicated Layer 5 RTL Architecture Doc:** [`docs/traceability/LAYER5_RTL_README.md`](docs/traceability/LAYER5_RTL_README.md)
+- **Consolidated Traceability Reports:** [`docs/traceability/report.md`](docs/traceability/report.md)
 
 ---
 
-## 2. Three-Tier Causal Timing & Latency Contract
+## 1. 5-Layer Architecture Orchestration (in Brief)
 
-All timing claims are governed by [`architecture/contracts/system_timing.yaml`](architecture/contracts/system_timing.yaml) and [`architecture/control/fast_slow_partition.md`](architecture/control/fast_slow_partition.md):
+At runtime, AVID separates **continuous deterministic fast-loop decoding** (`250 MHz` nominal clock, `88.0 ns` @ $K=3$ in Mode 0/1 and `136.0 ns <= 300.0 ns` @ $K=5$ in Mode 2 for isolated decodes with no queued input and `m_axis_correction_tready=1`) from **slower windowed Bayesian estimation and recurrent control** (`10 ms` epochs, $W_{\min}=64$ valid rounds). **Layer 2** is trained offline, while online closed-loop adaptation flows **`Layer 1 → Layer 3 → Layer 2 → Layer 4 → Layer 5`**:
 
-### 2.1 Tier 1 — Fast-Path Hardware Decoder Latency (`250 MHz`, `4.0 ns` clock)
-The RTL decoder supports three configurable OSD modes via MMIO register `0x058` (`cfg_osd_mode`) and runtime BP iteration budgets $K \in \{1 \dots 7\}$ via MMIO register `0x054` (`cfg_max_iter`, with status readback at `0x04C`), with `3` AXI4-Stream ingress cycles and `2` egress cycles (`5` cycles stream overhead):
+```text
+[Offline Training]
+  Layer 1/3 Trajectories + Q7.8 Decoder-in-Loop ──► Layer 2 (BPTT) ──► r2d2_v2_trained.bin (310,720 B)
 
-| Iteration Count $K$ | OSD Mode (`0x058`) | BP Core Cycles $L_{\mathrm{core}}(K)$ | BP Core Latency (`ns`) | Total AXI4-Stream Cycles $L_{\mathrm{AXI}}(K)$ | Total AXI4-Stream Latency (`ns`) |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| $K = 1$ | Mode `0` / `1` | `7` (`2 + 5K`) | `28.0 ns` | `12` (`7 + 5K`) | `48.0 ns` |
-| $K = 2$ | Mode `0` / `1` | `12` (`2 + 5K`) | `48.0 ns` | `17` (`7 + 5K`) | `68.0 ns` |
-| **$K = 3$ (Default)** | **Mode `0` (Pure 9-LLR BP) / Mode `1` (Inline OSD-0)** | **`17` (`2 + 5K`)** | **`68.0 ns`** | **`22` (`7 + 5K`)** | **`88.0 ns`** |
-| **$K = 3$** | **Mode `2` (Post-BP OSD-0 Stage)** | **`19` (`4 + 5K`)** | **`76.0 ns`** | **`24` (`9 + 5K`)** | **`96.0 ns`** |
-| $K = 4$ | Mode `0` / `1` | `22` (`2 + 5K`) | `88.0 ns` | `27` (`7 + 5K`) | `108.0 ns` |
-| $K = 5$ | Mode `0` / `1` | `27` (`2 + 5K`) | `108.0 ns` | `32` (`7 + 5K`) | `128.0 ns` |
-| $K = 7$ | Mode `0` / `1` | `37` (`2 + 5K`) | `148.0 ns` | `42` (`7 + 5K`) | `168.0 ns` |
+[Online Dual-Timescale Execution]
+  ┌───────────────────────────┬─────── Fast Path (AXI4-Stream, 250 MHz, 0.0 ns stall) ───────────────────────┐
+  │ Layer 1: 7-Stage Noise &  │                                                                              ▼
+  │ Syndrome Stimulus         ├──► non-blocking axis_ingress_tap ──► Layer 3: Sequential Bayesian   ──► Layer 5: SystemVerilog
+  │ ([[9,1,3]] CSS, 0xAAEC0001│    (drops on DMA backpressure;       Inference & Safety FSM             Q7.8 Min-Sum BP + OSD-0
+  │  64-bit syndrome frames)  │     never stalls fast decoder)       (16-state DP, rank-9/null-12       (`aa_qec_top.sv` + SVA)
+  └───────────────────────────┘                                       Laplace posterior, W >= 64)            ▲
+                                                                                │                            │
+                                                                    Layer3PosteriorPacket                    │ Atomic shadow->active
+                                                                    (21 mean + 21 log-var +                  │ Q7.8 weight bank swap
+                                                                     32 X/Z hist + 8 telemetry = 82-D)       │ (`bp_ready_in` gated)
+                                                                                ▼                            │
+                                                                     Layer 2: C++17 R2D2 V2 Runtime ──► Layer 4: Co-Sim Bridge
+                                                                     (64-unit Dueling LSTM, 95.59 μs;    (`AF_UNIX` JSON RPC v1,
+                                                                      outputs K, γ, filter, g_q)          QEMU ARM/ARM64 <-> RTL)
+```
 
-### 2.2 Tier 2 — Fast 16-Round Sliding-Subwindow Burst Detector
-Implemented in [`software/src/control/causal_scheduler.cpp`](software/src/control/causal_scheduler.cpp) (`avid_fast_detector_step`) and executed every round in [`software/src/inference/avid_daemon.cpp`](software/src/inference/avid_daemon.cpp):
-- Monitors a **16-round sliding subwindow** (`16 µs` @ `1 MHz`) with a syndrome-density threshold of **`0.35`** and a **`4`-round debounce**, achieving a worst-case detection latency of **`20` rounds (`20 µs`)** inside a `60 µs` burst and triggering immediate sub-epoch adaptation when a burst precursor is detected.
-
-### 2.3 Tier 3 — Slow-Loop MAP Estimation & Trained R2D2 Control
-- **V1 Emulation Window**: `window_rounds = 256` (`256 µs` syndrome window) for accelerated multi-epoch co-simulation (`configs/system/v1_integration.yaml`).
-- **V2 Production Period**: `10,000` rounds (`10.0 ms` period @ `1 MHz`). Under `qemu-arm -cpu cortex-a9`, the two-pass 16-state Joint-DP L-BFGS + 64-unit LSTM R2D2 update completes in **`6.02 ms` mean** (`60.17%` of the `10 ms` budget).
-
----
-
-## 3. Closed-Loop V1 Pipeline & Trained R2D2 Controller (`training/` $\to$ `deployment/cpp/`)
-
-The closed-loop V1 control pipeline connects six explicit interfaces:
-1. **Observation Interface**: Dual-basis syndrome histograms `(hist_x[16], hist_z[16])`, 64-round DMA-slot empirical syndrome density, and fast burst detector state.
-2. **Estimation Interface**: 16-state Joint-DP MAP solver producing 21 physical parameters $\hat{\theta}_Z, \hat{\theta}_X$ and general 12-pair syndrome-alias projection across all nearest-neighbour edges in `NM_CROSSTALK_PAIRS` (zero hardcoded pair indices).
-3. **Control Interface**: Trained 64-unit Dueling LSTM R2D2 network (`training/models/r2d2_network.py`, `19,744` parameters = `19.28 KB` `int8` / `77.12 KB` `fp32`, exported to [`checkpoints/r2d2_v1_trained.bin`](checkpoints/r2d2_v1_trained.bin) and [`checkpoints/r2d2_v1_trained.onnx`](checkpoints/r2d2_v1_trained.onnx)) loaded by [`deployment/cpp/model_loader.cpp`](deployment/cpp/model_loader.cpp) and [`deployment/cpp/r2d2_runtime.cpp`](deployment/cpp/r2d2_runtime.cpp) with verified `< 1e-12` Python-to-C++ numerical parity and executable-relative path resolution (`--checkpoint` / `/proc/self/exe`).
-4. **Action-to-Decoder Interface**: Selects among 6 discrete actions $a_0 \dots a_5$ (`STATIC_PRIOR_K3`, `MODERATE_PROJ_K4`, `AGGRESSIVE_PROJ_K5`, `DAMPED_PRIOR_K4`, `FAST_RECALIBRATE_K5`, `SAFE_FALLBACK_K3`) plus 9 bounded per-qubit gain residuals $\Delta g \in [-0.30, +0.30]^9$, writing $K \in \{3, 4, 5\}$ to hardware register `0x054` and shadow Q7.8 weights to `0x000..0x048`.
-5. **Safety & Fallback Interface**: 4-state fallback FSM (`software/src/control/fallback_fsm.cpp`) reverting to safe static priors upon unphysical parameter bounds, deadline overruns, or `SAFE_FALLBACK_K3`.
-6. **Evaluation & Provenance Interface**: Cryptographic SHA-256 verification of checkpoints and RTL build provenance (`tools/verify_provenance.py`), with pre-remediation historical reports preserved in [`reports/archive/pre_remediation_b001b8d/SUPERSEDED_PROVENANCE.md`](reports/archive/pre_remediation_b001b8d/SUPERSEDED_PROVENANCE.md).
+| Layer | Dedicated Branch | Core Responsibility & Interface Contract |
+| :--- | :--- | :--- |
+| **Layer 1** | `layer1-noise-stimulus` | **7-Stage Noise & Syndrome Generator:** Non-stationary single-qubit drift, $K=4$-cluster $ZZ$ crosstalk (`CANONICAL_12_PAIRS`), RTN TLS, bursts, sticky Markov readout errors, and detector dropouts (`VALID` bit 0); emits 64-bit `AVID-SYNDROME-PACKET-V1` (`0xAAEC0001`) streams and exact 32-state $P(s,\ell\mid\theta)$ oracle distributions. |
+| **Layer 2** | `layer2-r2d2-training-deploy` | **Recurrent R2D2 V2 Controller (Offline Train + Online C++17):** Consumes strictly non-leaky `82`-D syndrome-conditioned observations (`38,672` trainable parameters; `38,836` serialized `float64`s) in zero-dependency C++17 (`95.59 μs`/step, $<10^{-15}$ Python/C++ parity) to output $K \in \{3,4,5\}$, pair-correlation scale $\gamma$, filter responsiveness, fallback, and bounded per-qubit LLR gains $g_q \in [-0.30,+0.30]$. |
+| **Layer 3** | `layer3-slow-loop-software` | **Embedded Slow-Loop Bayesian Inference & Safety Plane:** Validates ingress packets (`W_min = 64`), executes 16-state Joint-DP likelihood + analytical SVD ($\operatorname{rank}(J)=9, \dim\ker(J)=12$) + coupler-prior Laplace posterior calibration (`Layer3PosteriorPacket`), 16-round burst detector, 4-state safety FSM (`NORMAL_ADAPTIVE`, `HOLD_LAST_GOOD`, `SAFE_STATIC_PRIOR`, `DEGRADED_BYPASS`), and clamped signed Q7.8 LLR quantization (`[64, 12288]`). |
+| **Layer 4** | `layer4-cosim-bridge-emu` | **Deterministic Hardware-in-the-Loop Co-Sim Bridge:** Connects embedded C11/C++17 HAL software (including cross-compiled QEMU ARMv7 Cortex-A9 & ARM64 Cortex-A53 guests) to native Verilator RTL (`Vaa_qec_top`) via `AF_UNIX` JSON RPC v1 (`RESET`, `MMIO_WRITE`, `MMIO_READ`, `SYNDROME_TRANSFER`) with durable `m3_transactions.jsonl` logging. |
+| **Layer 5** | `layer5-fpga-rtl-decoder` | **Synthesizable `250 MHz` SystemVerilog Decoder Core:** Multiplier-free Q7.8 normalized min-sum BP (`check_node_minsum.sv`, `bp_engine.sv`) + inline/post-BP OSD-0 (`aa_qec_top.sv`), non-blocking `axis_ingress_tap.sv`, triple-buffered AXI4-Lite shadow/snapshot/active weight registers (`0x000..0x144`), and bound SVA (`sva_weight_commit_assertions.sv`) with cycle laws $L_{\mathrm{core}}(K)=2+5K$, $L_{\mathrm{axis}}(K)=7+5K$ (`CFG_OSD_MODE` `0`/`1`) and $L_{\mathrm{core}}(K)=4+5K$, $L_{\mathrm{axis}}(K)=9+5K$ (`CFG_OSD_MODE` `2`; `19` core / `24` AXI cycles @ $K=3$). |
 
 ---
 
-## 4. Structural Identifiability vs. Prior-Regularized MAP Estimation
+## 2. Reproducibility & Environment Setup
 
-As proven in [`mathematical_model/proofs/identifiability_proof.md`](mathematical_model/proofs/identifiability_proof.md) and [`architecture/noise_model/identifiability_report.md`](architecture/noise_model/identifiability_report.md):
-1. **Data-Identifiable Syndrome Orbits (`rank(J) = 9`)**: Out of the 21 physical fault parameters per basis (9 single-qubit + 12 adjacent correlated pairs), single-window syndrome statistics independently identify **9 non-zero syndrome signature orbits** (`{0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x8, 0xA, 0xC}`). The remaining **12 directions** lie in the gauge/collision nullspace ($\dim\ker(J) = 12$).
-2. **Prior-Regularized MAP Hessian (`rank(H_MAP) = 21/21`)**: The Gaussian prior $\frac{\lambda}{2}\|\theta - \theta_{\mathrm{prior}}\|_2^2$ makes the MAP Hessian strictly positive-definite (`rank = 21/21`), selecting a unique canonical point within each gauge coset.
-3. **Metric Interpretation**: `orbit_9class_rmse` measures data-driven syndrome-orbit recovery; `param_21_rmse` reflects prior-anchored selection along the 12 null directions and does **not** imply prior-free independent observability of all 21 physical rates.
-
----
-
-## 5. Verified Benchmark & Ablation Summary
-
-### 5.1 10-Seed (`2026..2035`) Multi-Scenario Evaluation (Static `B0` vs. Memoryless `Joint-DP Proj` vs. `AVID V1`)
-Full artifact: [`Benchmark-Eval/V1_Scientific_Evaluation/multi_seed/README.md`](Benchmark-Eval/V1_Scientific_Evaluation/multi_seed/README.md) (`1,536` rounds/seed $\times$ `10` seeds = `15,360` rounds/scenario):
-
-| Scenario | Static `B0` LER (Mean ± SD) | Joint-DP Proj LER (Mean ± SD) | Joint-DP Proj Rel. Reduction | AVID V1 (`avid_r2d2`) LER (Mean ± SD) | AVID V1 Rel. Reduction | Burst-Window Reduction | Paired $t$-test $p$ | Wilcoxon $p$ | Cohen's $d$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `correlated_noise` | `0.08867 ± 0.00835` | `0.04909 ± 0.00638` | `-44.64%` | **`0.04798 ± 0.00692`** | **`-45.89%`** | `-45.89%` | `8.93e-07` | `1.95e-03` | `3.73` |
-| `slowly_drifting_noise` | `0.06322 ± 0.00618` | `0.04453 ± 0.00490` | `-29.56%` | **`0.04245 ± 0.00535`** | **`-32.85%`** | `-47.27%` | `4.91e-06` | `1.95e-03` | `3.04` |
-| `burst_disturbance` | `0.06048 ± 0.00550` | `0.04407 ± 0.00621` | `-27.13%` | **`0.04160 ± 0.00361`** | **`-31.21%`** | `-45.86%` | `1.02e-06` | `1.95e-03` | `3.67` |
-| `short_burst_60us_vs_10ms` | `0.07676 ± 0.00654` | `0.04655 ± 0.00541` | `-39.35%` | **`0.04277 ± 0.00626`** | **`-44.27%`** | `-51.55%` | `1.19e-09` | `1.95e-03` | `7.95` |
-
-### 5.2 5-Seed (`2026..2030`) $\times$ 7-Scenario Held-Out & Primary Generalization Summary
-Across `5` seeds $\times$ `7` scenarios (`1,536` rounds/run = `53,760` rounds per controller), `avid_r2d2` outperforms both `static` and memoryless `joint_dp_proj` on **7 of 7 scenarios (`100%`)** while maintaining mean BP latency at `22.1–22.5` core cycles:
-
-| Scenario (`5` Seeds Summed, `7,680` Rounds/Scenario) | `static` (`B0`) Failures | `joint_dp_proj` Failures | `avid_r2d2` Failures | `avid_r2d2` vs. `static` | `avid_r2d2` vs. `joint_dp_proj` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `stationary_noise` | `226` | `235` | **`225`** | `-0.44%` | `-4.26%` |
-| `correlated_noise` | `703` | `395` | **`382`** | `-45.66%` | `-3.29%` |
-| `slowly_drifting_noise` | `503` | `315` | **`313`** | `-37.77%` | `-0.63%` |
-| `burst_disturbance` | `480` | `320` | **`309`** | `-35.63%` | `-3.44%` |
-| `short_burst_60us_vs_10ms` | `602` | `354` | **`346`** | `-42.52%` | `-2.26%` |
-| `heldout_multi_pair_12_67` (Unseen Pairs `(1,2)` & `(6,7)`) | `1213` | `655` | **`620`** | `-48.89%` | `-5.34%` |
-| `heldout_spatial_3qubit_streak` (Unseen 3-Qubit Streak) | `986` | `840` | **`814`** | `-17.44%` | `-3.10%` |
-| **Total Across All 35 Runs (`53,760` Rounds)** | **`4713`** | **`3114` (`-33.93%`)** | **`3009` (`-36.16%`)** | **`-36.16%`** | **`-3.37%` (`7/7` wins)** |
-
-### 5.3 6-Way Architectural & Controller Ablation (`correlated_noise`, `seed = 2026`, `1,536` Rounds)
-Full artifact: [`Benchmark-Eval/V1_Scientific_Evaluation/ablations/README.md`](Benchmark-Eval/V1_Scientific_Evaluation/ablations/README.md):
-
-| Variant | Controller Mode | RTL OSD Mode | BP Core / Stream Cycles | Logical Failures | Logical Error Rate | Rel. Improvement vs. Static |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `1_Static_B0` | `static` | `1` | `17 / 22` | `147` | `0.09570` | `+0.00%` |
-| `2_Marginal_LBFGS_B1` | `marginal_lbfgs` | `1` | `17 / 22` | `155` | `0.10091` | `-5.44%` |
-| `3_Joint_DP_Pure_9Marginal_BP_17cyc` | `joint_dp_map` | `0` | `17 / 22` | `153` | `0.09961` | `-4.09%` |
-| `4_Joint_DP_Pair_Projected_17cyc` | `joint_dp_proj` | `1` | `17 / 22` | `79` | `0.05143` | `+46.26%` |
-| `5_Full_AVID_R2D2_WB_Inline_OSD_17cyc` | `avid_r2d2` | `1` | `24 / 29` | `79` | `0.05143` | `+46.26%` |
-| `6_Full_AVID_R2D2_WB_PostBP_OSD_19cyc` | `avid_r2d2` | `2` | `26 / 31` | `79` | `0.05143` | `+46.26%` |
-
-### 5.4 Seven-Stage Persistent-PD Multi-Generator Noise & Validation Suite (`Benchmark-Eval/V1_Seven_Stage_Noise_Validation/`)
-Full artifact: [`Benchmark-Eval/V1_Seven_Stage_Noise_Validation/README.md`](Benchmark-Eval/V1_Seven_Stage_Noise_Validation/README.md) & [`configs/noise_framework/framework_v1.yaml`](configs/noise_framework/framework_v1.yaml):
-- **Stage 1 (`pd_profiles_16.yaml`)**: 16 reusable truncated-Gaussian Probability Distribution (PD) profiles (`PD_01..PD_16`) with inverse-CDF sampling and empirical moment validation.
-- **Stage 2 (`generator_assignment.yaml`)**: Persistent 100-second window PD assignment ($P_j^{(w)} \sim \operatorname{Categorical}(\pi_1 \dots \pi_{16})$, $w(t) = \lfloor t / 100 \rfloor$) and isolated per-generator RNG streams.
-- **Stage 3 (`generator_registry.yaml`, `sampling_schedule.yaml`)**: 8 independent generators stepped synchronously at `10 Hz` (`100 ms` intervals, `1,000` samples per `100s` window).
-- **Stage 4 (`composition_rules.yaml`)**: Physical Pauli modulo-2 XOR mask composition ($\mathbf{e}_n^{\mathrm{composite}} = \bigoplus_j \mathbf{e}_{j,n}$) and independent Bernoulli probability composition ($p_{\mathrm{combined}} = 1 - \prod_j (1 - p_j)$).
-- **Stage 5 (`stage5_measurement_imperfections.yaml`, `measurement_parameter_mapping.yaml`)**: Dynamic `MeasurementNoiseGenerator` (`measurement_noise_01`) and `MeasurementModel` with independent readout errors, Markov sticky temporal correlation, detector dropout validity masks ($v_{c,t} \in \{0,1\}$), and observation delay (`event_timestamps` vs. `delivery_timestamps`). Controlled reference fixtures are stored separately in [`configs/noise_framework/baselines/stage5_measurement_baselines.yaml`](configs/noise_framework/baselines/stage5_measurement_baselines.yaml).
-- **Stage 6 (`stage6_stratified_splits.yaml`, `datasets/seven_stage_v1/`)**: Stratified train/val/test trajectory generation with disjoint configuration hashes ($\Theta_{\mathrm{train}} \cap \Theta_{\mathrm{test}} = \varnothing$).
-- **Stage 7 (`logical_class_distribution.py`, `stage7_statistical_validator.py`)**: Exact 32-state joint syndrome-logical dynamic programming $P(s, \ell \mid \theta)$, conditional posteriors $P(\ell \mid s, \theta)$, Bayes-optimal Oracle LER $\mathrm{LER}_{\mathrm{oracle}}(\theta)$, syndrome-aliasing analysis, and 6-decoder shared-trajectory evaluation.
-
----
-
-## 6. Quick Start, Verification Suites & Reproducibility
+### 2.1 System & Python Prerequisites (Ubuntu / Debian / Cloud Shell)
 
 ```bash
-# 1. Install toolchains (Ubuntu 24.04 / Google Cloud Shell)
-bash scripts/setup_environment.sh
+# 1. Install native C/C++, Verilator (>= 5.0), QEMU + ARM/ARM64 cross-toolchains, and Python deps
+sudo apt-get update && sudo apt-get install -y \
+  build-essential cmake g++ verilator qemu-user \
+  gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf \
+  gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+  python3 python3-pip python3-numpy python3-scipy python3-yaml python3-pytest python3-matplotlib
 
-# 2. Train R2D2 controller & export C++/ONNX checkpoints (optional; pre-exported in checkpoints/)
-python3 -m training.evaluation.evaluate_policy
-
-# 3. Build Verilator RTL, C++ co-simulation bridge, and ARM Cortex-A9 / ARM64 / native guests
-bash scripts/build_all.sh
-
-# 4. Run Seven-Stage Persistent-PD Multi-Generator Noise & Stage 5 Measurement Validation
-PYTHONPATH=. python3 -m simulation.stimulus.seven_stage.stage5_measurement_noise \
-  --config configs/noise_framework/framework_v1.yaml \
-  --duration 250 \
-  --seed 42 \
-  --output Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation
-PYTHONPATH=. python3 Benchmark-Eval/V1_Seven_Stage_Noise_Validation/run_seven_stage_eval.py
-
-# 5. Run all executable verification & simulation tests (auto-builds binaries if needed)
-pytest -v tests/test_training.py tests/test_checkpoint_export.py tests/test_cpp_python_parity.py tests/test_decoder_action_effect.py tests/test_seven_stage_noise_framework.py
-pytest -q simulation/tests/ tests/
-
-# 6. Validate architecture contracts, repository structure & checkpoint provenance
-python3 tools/validate_architecture.py
-python3 tools/validate_repository.py
-python3 tools/verify_provenance.py
-python3 tools/verify_requirements.py
+# 2. Deterministic single-thread BLAS/OpenMP execution
+export PATH="$HOME/.local/bin:$HOME/.local/verilator/bin:$HOME/.local/avid-toolchains/usr/bin:$PATH"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 ```
+
+### 2.2 Multi-Branch & Unified Provenance Integrity
+
+`AVID_EPJ_Patches` integrates all 5 layers plus `research_tests/`, `run_scripts/`, `V2-logs/`, and the V2 `verification/sachin/roadmap/` suite under strict `C_code -> C_results` provenance separation (`research_tests/common/provenance.py`). Historical layer branches remain recorded below alongside the unified Dec 10 gate:
+
+| Layer / Suite | Git Branch / Location | Verified Commit | Key Provenance Artifact |
+| :--- | :--- | :---: | :--- |
+| **Layer 1** | `layer1-noise-stimulus` | `809c359` | `configs/noise_framework/framework_v1.yaml` (`95/95` pytest) |
+| **Layer 2** | `layer2-r2d2-training-deploy` | `f1cf5d5` | `checkpoints/v2/r2d2_v2_trained.bin` (`SHA-256: 4ac02356...da8da`) |
+| **Layer 3** | `layer3-slow-loop-software` | `b49d0ea` | `validation/layer3/runs/full_layer3_v1/acceptance/gate_evaluation.json` |
+| **Layer 4** | `layer4-cosim-bridge-emu` | `190b206` | `validation/layer4/runs/remediated_full_layer4_v1/acceptance/gate_evaluation.json` |
+| **Layer 5** | `layer5-fpga-rtl-decoder` | `d3159f3` | `validation/layer5/runs/remediated_full_layer5_v1/manifests/rtl_build_provenance.json` |
+| **Unified Publication Gate & Soak** | `AVID_EPJ_Patches` (`./research_tests/`, `./V2-logs/`) | `d79a3e9` (`C_results`: `cab84bf`) | `research_tests/results/json/publication_gate_master_summary.json` |
+
+```bash
+# Quick clone of this unified branch on a clean machine:
+git clone -b AVID_EPJ_Patches https://github.com/Teraformer09/Adaptive-Variational-Inference-Decoder.git avid
+cd avid
+```
+
+---
+
+## 3. Proper Run Commands
+
+### 3.1 Canonical 13-Stage Publication Gate (`run_publication_gate.sh` / `run_end_to_end.sh`)
+
+[`run_end_to_end.sh`](run_end_to_end.sh) delegates directly to [`run_publication_gate.sh`](run_publication_gate.sh) (zero-skip enforced via JUnit XML):
+
+```bash
+# Canonical clean 13-stage publication gate (--soak-seconds 0; includes Stage 11c Sachin V2 suite + V2-logs)
+bash run_publication_gate.sh --clean --require-clean-git --soak-seconds 0
+# (or via convenience wrappers:)
+bash run_end_to_end.sh --clean --require-clean-git
+bash run_scripts/run_all_tests.sh
+
+# Full clean 13-stage gate INCLUDING the 31-minute (1860s) continuous Verilator RTL + daemon soak
+bash run_publication_gate.sh --clean --require-clean-git --long-horizon
+
+# Standalone 31-minute Verilator RTL soak + post-soak verification (from run_scripts/)
+bash run_scripts/run_long_soak_31m.sh
+```
+
+### 3.2 Modular & Benchmark Suite Wrappers (`run_scripts/`, `research_tests/`, `verification/sachin/`)
+
+See [`run_scripts/README.md`](run_scripts/README.md) for the complete 16-script one-line index:
+
+```bash
+# ── Stage-by-stage publication & statistical runners ──
+bash run_scripts/run_unit_and_qemu_tests.sh        # C++ baseline, ARM Cortex-A9 + AArch64 QEMU, 411/411 zero-skip pytest
+bash run_scripts/run_rtl_tests.sh                  # Native Verilator RTL + co-sim bridge transactions
+bash run_scripts/run_scientific_campaign.sh        # EXP-01..EXP-11 (1,408 trials) + campaign statistical analyzer
+bash run_scripts/run_s1_s8_protocol.sh             # S1-S8 confirmatory statistical protocol (N_conf=48, P1-P7)
+bash run_scripts/run_groups_and_modular_suites.sh  # Group A/B/C/E/F/BM3/BM4 RTL suites + fig01-fig06 + 79/79 00..15 pytest
+
+# ── Sachin V2 pipeline verification & manifest/matrix harness ──
+bash run_scripts/run_sachin_v2_all.sh              # exact_model, selftest, T1, T2 stock, T3, T5 RTL (I1-I6), F10, Task25, recheck
+python3 verification/sachin/roadmap/pipeline_tests/matrix.py --repo . --frozen-commit <HASH> --out /tmp/pt_out --dry-run
+
+# ── Closed-loop publication gate & 5-layer master bundler ──
+bash research_tests/run_research_tests.sh --rebuild-rtl
+bash scripts/run_all_5_layers.sh --clean
+```
+
+---
+
+## 4. Latest Verified Results
+
+### 4.1 5-Layer Integration Verification Summary (`validation/`)
+
+| Layer | Branch | Checks / IDs | Key Measured Audit Metric | Status |
+| :--- | :--- | :---: | :--- | :---: |
+| **Layer 1 — Noise & Stimulus** | `layer1-noise-stimulus` | `95 / 95` pytest | `6,000` samples (`10 min` @ `10 Hz`) \| $ZZ$ PC1 `95.8% → 34.1%` ($k_{95\%}=13$) \| `100%` parity | **PASS** |
+| **Layer 2 — R2D2 V2 82-D Deploy** | `layer2-r2d2-training-deploy` | `32 / 32` pytest | `-6.74%` held-out mixture LER \| Py/C++17 $\max\|\Delta Q\| = 8.88\times 10^{-16}$ \| `95.59 μs`/step | **PASS** |
+| **Layer 3 — Slow-Loop Software** | `layer3-slow-loop-software` | `243 / 243` (`257 / 257` ASan+UBSan) | `G1–G10` PASS (`rc=0`) \| DP $<10^{-14}$ vs. $2^{21}$ exact \| $\operatorname{rank}(J)=9, \dim\ker(J)=12$ | **PASS** |
+| **Layer 4 — Co-Sim Bridge & QEMU** | `layer4-cosim-bridge-emu` | `223 / 223` IDs | `G1–G8` PASS \| `1,556,693` Verilator RTL cycles \| ARM Cortex-A9 & ARM64 Cortex-A53 lockstep | **PASS** |
+| **Layer 5 — FPGA RTL Decoder** | `layer5-fpga-rtl-decoder` | `200 / 200` IDs | `G1–G8` PASS \| `617,521` Verilator RTL cycles \| `0 / 3,840` Q7.8 mismatches \| `0` commit stalls | **PASS** |
+
+### 4.2 Minimum Publication Gate & Paired Closed-Loop RTL Results (`research_tests/`, verified at `d79a3e9`)
+
+- **Zero-Skip Gate Pytest Totals:** `411 / 411` core unit/simulation tests (`Stage 6b`, `0` skipped), `79 / 79` modular `00..15` tests (`Stage 12–13` & post-soak, `0` skipped), and `6 / 6` acceptance gate tests (`research_tests/tests/test_publication_gate_suite.py`).
+- **Total Native Verilator RTL Clock Cycles Simulated in Publication Gate:** `11,262,138` cycles (`aa_qec_top.sv` + bound `sva_weight_commit_assertions.sv` @ nominal `250 MHz`, Verilator `5.020-1`).
+
+| Benchmark ID & Paired Comparison | Paired Seeds ($N$) | Mean $\Delta\text{LER}$ | Relative LER Change | 95% Bootstrap CI (%) | Paired-$t$ $p$-value | Wilcoxon $p$-value |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A5` Unseen OOD Noise Families (4 families): AVID vs. Static `B0`** | `96` | `0.01561` | **`-9.76%`** | `[-11.63%, -7.97%]` | `4.41e-19` | `2.21e-15` |
+| **`B5` Held-Out Evaluation (`655,360` shots): AVID V2 vs. Static `B0`** | `32` | `0.00397` | **`-5.95%`** | `[-8.92%, -2.96%]` | `6.00e-04` | `1.40e-03` |
+| **`B5` Held-Out Evaluation (`655,360` shots): AVID V2 vs. Memoryless DP** | `32` | `0.00348` | **`-5.25%`** | `[-8.15%, -2.24%]` | `1.60e-03` | `2.90e-03` |
+| **`F10` Full-System Verilator RTL (`L1→L3→L2→L5`): AVID V2 vs. Static `B0`** | `24` | `0.01154` | **`-17.19%`** | `[-21.10%, -13.23%]` | `3.44e-08` | `2.34e-05` |
+| **`F10` Full-System Verilator RTL (`L1→L3→L2→L5`): AVID V2 vs. Memoryless** | `24` | `0.01092` | **`-16.42%`** | `[-20.72%, -11.93%]` | `6.93e-07` | `3.20e-05` |
+
+![Full-System Closed-Loop RTL & Dual-Timescale Response](research_tests/results/plots/fig05_groupF_full_system_closedloop_and_timescales.png)
+
+### 4.2b Controlled Scientific Campaign (`EXP-01..EXP-11`), `S1–S8` Confirmatory Protocol & 31-Min RTL Soak
+
+- **Scientific Campaign ([`AVID_Statistical_Report.md`](research_tests/results/reports/AVID_Statistical_Report.md)):** `1,408` paired trial rows across `26` comparisons (`Holm-Bonferroni` FWER control over `primary_adaptation` `m=6` & `calibration_budget` `m=5`, trajectory-level BCa 95% CIs, two-sided Wilcoxon signed-rank): `EXP-02` (`+45.84%`, `p=0.000005`), `EXP-03_corr_12` (`+59.75%`, `p=0.000072`), `EXP-04` (`+21.10%`, `p=0.000072`), `EXP-06` (`+65.13%`, `p=0.000005`), `EXP-08` (`+17.67%`, `p=0.000072`), and `EXP-11` (`+42.36%`, `p=0.000072`). `EXP-01` (stationary), `EXP-09` (`hot_single`, `-1.86%`), and `EXP-10` (short burst) are reported candidly under secondary checks.
+- **Confirmatory `S1–S8` Acceptance Protocol ([`AVID_Statistical_Acceptance_Report.md`](research_tests/results/reports/AVID_Statistical_Acceptance_Report.md)):** Prospective `S1` power justification (`min N=24` for 90% SESOI power `delta=0.008`), evaluated on disjoint confirmatory trajectories **`N_conf = 48`** (`seeds >= 50001`). **`7 / 7` scientific propositions (`P1..P7`) PASS** across drift (`+27.75%`), correlated crosstalk (`+60.85%`), noisy readout (`+19.19%`), abrupt switch (`+16.89%`), periodic drift (`+28.30%`), held-out pairs (`+40.82%`), all `5` TOST equivalence controls (`|Δ|` inside `±0.0040..±0.0150`, `p=0.0000`), and `S4` identifiable parameters (`12/21` `RMSE=0.00493`, 95% CI coverage `0.958`, `Slope=1.016`, `Brier=0.05270`).
+- **31.14-Min Continuous Verilator RTL Soak ([`long_horizon_soak_summary.json`](research_tests/results/json/long_horizon_soak_summary.json)):** `1868.18s`, `178 / 178` segments (`2` bridge rotations), `2,916,352` rounds, **`83,369,740` RTL cycles**, `3,152,860` bridge transactions (`0` rejects), `11,209 / 11,209` reconciled commits, bounded bridge memory (`4064 -> 4000 KB` RSS), and `79 / 79` (`0` skipped) post-soak tests.
+- **V2 Collaborator Verification (`verification/sachin/roadmap/` & `V2-logs/`):** Sachin V2 suite passes `exact_model`, `selftest`, `T1`, `T2 stock`, `T3`, **`T5` (`I1..I6` all PASS**, `0/10` unflagged starving runs, `12/12` Verilator==C++, `17.0` cyc), `F10` (`N=24`, **all 24 seeds C++17 parity `< 1e-12`**, `0.06712 -> 0.05558`), `Task25`, and `recheck`, with logs and `24` 300-DPI plots archived in [`V2-logs/`](V2-logs/v2_logs_manifest.json).
+
+### 4.3 Controller Sufficiency (`C8`, `C9`) & Dual-Timescale Hardware Integrity (`E11`, `E12`, `F4`, `F5`, `F7`)
+
+- **Identifiability vs. Controller Sufficiency (`C8`, `C9`):** Single-window stationary $X$-syndrome inference has $\operatorname{rank}(J)=9$ ($\dim\ker(J)=12$). Stacking across non-stationary regimes lifts $\operatorname{rank}(J_{\mathrm{stack}})$ to `19` (`21 - 2`, leaving only the two stabilizer-trivial `0x0` vertical $Z$-pairs `(3,6)` and `(2,5)` under $H_X$, with `1%` effective rank `16`). In the 4-way `C9` test, unconstrained 21-D MLE yields slightly lower raw point-estimate LER (`0.06192` vs. `0.06509` for AVID V2) at the cost of severe null-space weight jitter (`2.425` nats), whereas prior-regularized Layer 3 + AVID V2 cuts epoch-to-epoch weight jitter by **`-50.4%`** (`1.202` nats; $p=0.2034$ vs. regularized Layer 3, `0.06592`).
+- **Bayesian Calibration (`C3`):** Empirical posterior coverage reaches `85.1%` (nominal `90%`) and `90.1%` (nominal `95%`), reflecting mild Laplace-approximation under-dispersion near clamping bounds.
+- **Deterministic RTL Latency & Zero-Stall Live Commits (`E11`, `E12`):** Across 1,500 pre/during/post live AXI4-Lite shadow-to-active weight commits, fast-loop decode latency shift is **`0.0 ns`** ($\max|\Delta t_{\mathrm{decode}}| = 0$). Cycle-derived latency at nominal `250 MHz` (`4.0 ns`/cycle) for isolated decodes with no queued input is **`88.0 ns`** (`22` AXI cycles @ $K=3$, Mode 1) and **`136.0 ns <= 300.0 ns`** worst-case (`34` cycles @ $K=5$, Mode 2, isolated decode with empty RX queue).
+- **Honest Dual-Timescale Separation & Dropout Safety (`F4`, `F5`, `F7`):** Isolated `60 μs` (`60`-round) micro-bursts inside a `10 ms` slow-loop window trigger **`0` slow-loop commits** (`F4`) and are absorbed purely by the fast RTL core; sustained multi-epoch shifts achieve **`-35.36%`** adapted burst LER ($p=4.44\times 10^{-7}$) and recover within `1–2` windows (`F5`). Under **`80%` readout dropout** (`F7`), `W_min = 64` gating and the 4-state safety FSM maintain zero crashes and bounded fallback weights.
+- **Simulation vs. Physical Hardware Scope:** All cycle counts and nanosecond figures are measured via cycle-accurate native Verilator SystemVerilog RTL simulation (`aa_qec_top.sv` + SVA) and QEMU ARM/ARM64 co-simulation under code-capacity/phenomenological noise; physical FPGA post-route static timing sign-off (Vivado WNS/TNS) and cryogenic QPU deployment remain future hardware steps.
+
+---
+
+## 5. Layer 5 Standalone RTL Gate Breakdown (`200 / 200` IDs)
+
+*(Full module-level Layer 5 RTL documentation is preserved in [`docs/traceability/LAYER5_RTL_README.md`](docs/traceability/LAYER5_RTL_README.md).)*
+
+| Validation Set / Acceptance Gate | Scope Verified | Cases | Passed | RTL Cycles / Key Metric | Status |
+| :--- | :--- | ---: | ---: | :--- | :---: |
+| **Set 1** — Input, AXI4-Lite & AXI-S Ingress | `s_axis` handshakes/packing, `0x000..0x144` map, split `AW`/`W`, `WSTRB`, SLVERR, Q7.8 bounds | 44 | 44 | `2,868` RTL cycles (`Verilator 5.048 --assert`) | **PASS** |
+| **Set 2** — Output & Deterministic Cycle Law | $L_{\text{core}}=2+5K$, $L_{\text{axis}}=7+5K$ (Modes `0`/`1`); $4+5K$ / $9+5K$ (Mode `2`), $\le 300\text{ ns}$ budget, OSD `{17,17,19}` @ $K=3$, `epoch_irq`, replay | 38 | 38 | `35,989` RTL cycles (`68.0 ns` core / `88.0 ns` AXI @ $K=3$) | **PASS** |
+| **Set 3** — Ingress Tap & Atomic Weight Flow | `axis_ingress_tap` zero-stall drop isolation, multi-epoch swap, mid-decode `COMMIT` deferral & SLVERR lock | 36 | 36 | `17,000` RTL cycles (`0` fast-path stall cycles) | **PASS** |
+| **Set 4** — Backpressure, Reset & 10k Stress | Mid-decode `aresetn` across all BP states, 16-deep FIFO full/drain, 10,000-syndrome stress, VCD/SHA-256 | 40 | 40 | `384,457` RTL cycles (`10,000` stream + `1,576` M1 TB) | **PASS** |
+| **Set 5** — Q7.8 Min-Sum, OSD-0, SVA & XDC | 3,840-state golden Q7.8 sweep, `wx != wz` tie-break, GF(2) parity, bound SVA firing, `4.000 ns` XDC | 42 | 42 | `175,631` RTL cycles (`0 / 3,840` golden mismatches) | **PASS** |
+| **Layer 5 Total (`G1`–`G8`)** | **Complete 5-Set Canonical Suite, Standalone M1 TB & All 8 Gates** | **200 IDs** | **200 IDs** | **`617,521` native Verilator RTL cycles (`0` failures)** | **PASS** |
+
+![Group E RTL Correctness & Dual-Loop Isolation](research_tests/results/plots/fig04_groupE_rtl_correctness_and_dualloop_isolation.png)

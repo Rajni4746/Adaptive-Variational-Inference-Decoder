@@ -1,0 +1,821 @@
+{
+  "summary": {
+    "case": "all",
+    "results": {
+      "exact_and_selftest": {
+        "exact_model_passed": true,
+        "selftest_passed": true
+      },
+      "t1": {
+        "overall": "PASS",
+        "checks": [
+          [
+            "C1 same histogram",
+            "PASS",
+            "exact model: max |dP(s)| = 2.2e-16 (limit 1e-9)"
+          ],
+          [
+            "C2 truth scoring",
+            "PASS",
+            "scoring sources ['generator_truth']"
+          ],
+          [
+            "C3 static LER correlated_noise",
+            "PASS",
+            "measured 8.795% vs exact 8.828% (z = -0.4, limit 4)"
+          ],
+          [
+            "C3 static LER alias_single_hot_matched",
+            "PASS",
+            "measured 3.180% vs exact 3.273% (z = -1.7, limit 4)"
+          ],
+          [
+            "C4 pair gain joint_dp_proj",
+            "PASS",
+            "-49.4% [-51.2, -47.5], rule: upper CI < -30%, n = 25"
+          ],
+          [
+            "C4 pair gain avid_r2d2",
+            "PASS",
+            "-49.9% [-51.4, -48.3], rule: upper CI < -30%, n = 25"
+          ],
+          [
+            "C5 single harm joint_dp_proj",
+            "PASS",
+            "+205.5% [+196.0, +214.3], rule: lower CI > +100%, n = 25"
+          ],
+          [
+            "C5 single harm avid_r2d2",
+            "PASS",
+            "+209.7% [+199.6, +219.8], rule: lower CI > +100%, n = 25"
+          ]
+        ]
+      },
+      "t2_fixed": {
+        "overall": "PASS",
+        "checks": [
+          [
+            "W=256 D=0 commits normal",
+            "PASS",
+            "commits 38-41 of 43 epochs (need >= 22)"
+          ],
+          [
+            "W=256 D=256 commits normal",
+            "PASS",
+            "commits 37-40 of 43 epochs (need >= 22)"
+          ],
+          [
+            "W=256 D=257 commits land (fixed)",
+            "PASS",
+            "commits 37-40 (need >= 35 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=256 D=512 commits land (fixed)",
+            "PASS",
+            "commits 37-39 (need >= 35 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=256 D=769 commits land (fixed)",
+            "PASS",
+            "commits 36-38 (need >= 33 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=256 D=1500 commits land (fixed)",
+            "PASS",
+            "commits 33-36 (need >= 31 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=256 D=5000 commits land (fixed)",
+            "PASS",
+            "commits 23-24 (need >= 17 = zero-delay minimum 38 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=1024 D=0 commits normal",
+            "PASS",
+            "commits 11-11 of 10 epochs (need >= 5)"
+          ],
+          [
+            "W=1024 D=1024 commits normal",
+            "PASS",
+            "commits 10-10 of 10 epochs (need >= 5)"
+          ],
+          [
+            "W=1024 D=1025 commits land (fixed)",
+            "PASS",
+            "commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=1024 D=1500 commits land (fixed)",
+            "PASS",
+            "commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=1024 D=2048 commits land (fixed)",
+            "PASS",
+            "commits 9-9 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=1024 D=3073 commits land (fixed)",
+            "PASS",
+            "commits 8-8 (need >= 6 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ],
+          [
+            "W=1024 D=5000 commits land (fixed)",
+            "PASS",
+            "commits 7-7 (need >= 5 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True"
+          ]
+        ]
+      },
+      "t3": {
+        "overall": "PASS",
+        "checks": [
+          [
+            "C1 truth scoring",
+            "PASS",
+            "scoring sources ['generator_truth']"
+          ],
+          [
+            "C2 calibration seeds disjoint",
+            "PASS",
+            "recorded and different from every evaluation seed"
+          ],
+          [
+            "C3 static LER heldout_alias_single_08",
+            "PASS",
+            "measured 4.418% vs exact 4.527% (z = -1.5, limit 4)"
+          ],
+          [
+            "C3 static LER heldout_multi_pair_12_67",
+            "PASS",
+            "measured 15.547% vs exact 15.455% (z = +0.7, limit 4)"
+          ],
+          [
+            "C4 heldout_alias_single_08 joint_dp_proj",
+            "PASS",
+            "-63.9% [-69.2, -56.1] (98.75% interval), rule upper < 0, n = 20"
+          ],
+          [
+            "C4 heldout_alias_single_08 avid_r2d2",
+            "PASS",
+            "-40.2% [-44.3, -35.6] (98.75% interval), rule upper < 0, n = 20"
+          ],
+          [
+            "C4 heldout_multi_pair_12_67 joint_dp_proj",
+            "PASS",
+            "-5.8% [-9.4, -2.3] (98.75% interval), rule upper < +2%, n = 20"
+          ],
+          [
+            "C4 heldout_multi_pair_12_67 avid_r2d2",
+            "PASS",
+            "-5.2% [-8.8, -1.8] (98.75% interval), rule upper < +2%, n = 20"
+          ]
+        ]
+      },
+      "t4": {
+        "overall": "PASS",
+        "checks": [
+          [
+            "C1 replayed the intended file",
+            "PASS",
+            "every record carries the file hash (compare with the jobs list)"
+          ],
+          [
+            "C2 sidecar scoring",
+            "PASS",
+            "static LER 8.998% vs exact 8.828% (z = +1.7, limit 4, n=81920)"
+          ],
+          [
+            "C3 zeros refused",
+            "PASS",
+            "all 40 runs refused to score"
+          ],
+          [
+            "C3 seqno refused",
+            "PASS",
+            "all 40 runs refused to score"
+          ]
+        ]
+      },
+      "t5_rtl_and_invariants": {
+        "overall": "PASS",
+        "checks": [
+          [
+            "I1 hw_epoch monotone, +1 max",
+            "PASS",
+            "0 of 24 traced runs violate it"
+          ],
+          [
+            "I2 checksum chain",
+            "PASS",
+            "0 unaccounted weight changes (checksum changed with no epoch advance); 642 changes are explained by a commit landing between epochs, which the trace does not record"
+          ],
+          [
+            "I3 landed commits counted",
+            "PASS",
+            "0 of 24 traced runs: weight_bank_commits differs from the final hw_epoch by more than the commits that can land after the last trace entry"
+          ],
+          [
+            "I4 silent failure flagged",
+            "PASS",
+            "no run lost all its commits"
+          ],
+          [
+            "I5 RTL equals reference",
+            "PASS",
+            "0 of 12 paired runs differ"
+          ],
+          [
+            "I6 core cycles K=3",
+            "PASS",
+            "values [17.0]"
+          ]
+        ]
+      },
+      "f10": {
+        "n": 24,
+        "total_rtl_cycles": 6282048,
+        "mean_ler": {
+          "static": 0.06712239583333333,
+          "memoryless": 0.06650390625000001,
+          "avid_v2": 0.055582682291666664,
+          "oracle": 0.042919921874999996
+        },
+        "passed": true
+      },
+      "task25": {
+        "runs": 40
+      },
+      "recheck": {
+        "agg": {
+          "R1": [
+            12,
+            12,
+            12,
+            0
+          ],
+          "R2": [
+            12,
+            12,
+            12,
+            0
+          ],
+          "R3": [
+            12,
+            7,
+            7,
+            0
+          ],
+          "R7": [
+            12,
+            5,
+            5,
+            0
+          ]
+        },
+        "diffs": [
+          [
+            "R3_N60_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2032",
+            "(163, 163, 1)",
+            "(193, 163, 6)"
+          ],
+          [
+            "R3_N5000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2027",
+            "(582, 582, 1)",
+            "(452, 582, 37)"
+          ],
+          [
+            "R3_N20000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2032",
+            "(1939, 1939, 1)",
+            "(1118, 1939, 94)"
+          ],
+          [
+            "R7_W256_d258",
+            "burst_len",
+            "joint_dp_proj",
+            "2030",
+            "(323, 434, 2)",
+            "(236, 434, 23)"
+          ],
+          [
+            "R7_W256_d300",
+            "burst_len",
+            "joint_dp_proj",
+            "2027",
+            "(405, 405, 3)",
+            "(263, 405, 21)"
+          ],
+          [
+            "R7_W256_d511",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(290, 431, 4)",
+            "(266, 431, 20)"
+          ],
+          [
+            "R7_W256_d768",
+            "burst_len",
+            "joint_dp_proj",
+            "2026",
+            "(428, 428, 1)",
+            "(285, 428, 21)"
+          ],
+          [
+            "R7_W512_d520",
+            "burst_len",
+            "joint_dp_proj",
+            "2027",
+            "(405, 405, 1)",
+            "(266, 405, 12)"
+          ],
+          [
+            "R3_N50000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2027",
+            "(4539, 4539, 1)",
+            "(2395, 4539, 56)"
+          ],
+          [
+            "R7_W512_d1024",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(431, 431, 1)",
+            "(302, 431, 11)"
+          ],
+          [
+            "R3_N50000_d256",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(2213, 4461, 195)",
+            "(2178, 4461, 194)"
+          ],
+          [
+            "R7_W1024_d1026",
+            "burst_len",
+            "joint_dp_proj",
+            "2028",
+            "(411, 411, 1)",
+            "(288, 411, 6)"
+          ]
+        ],
+        "non_delayed_diffs": [],
+        "g4_delayed_diffs": [
+          [
+            "R3_N60_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2032",
+            "(163, 163, 1)",
+            "(193, 163, 6)"
+          ],
+          [
+            "R3_N5000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2027",
+            "(582, 582, 1)",
+            "(452, 582, 37)"
+          ],
+          [
+            "R3_N20000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2032",
+            "(1939, 1939, 1)",
+            "(1118, 1939, 94)"
+          ],
+          [
+            "R7_W256_d258",
+            "burst_len",
+            "joint_dp_proj",
+            "2030",
+            "(323, 434, 2)",
+            "(236, 434, 23)"
+          ],
+          [
+            "R7_W256_d300",
+            "burst_len",
+            "joint_dp_proj",
+            "2027",
+            "(405, 405, 3)",
+            "(263, 405, 21)"
+          ],
+          [
+            "R7_W256_d511",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(290, 431, 4)",
+            "(266, 431, 20)"
+          ],
+          [
+            "R7_W256_d768",
+            "burst_len",
+            "joint_dp_proj",
+            "2026",
+            "(428, 428, 1)",
+            "(285, 428, 21)"
+          ],
+          [
+            "R7_W512_d520",
+            "burst_len",
+            "joint_dp_proj",
+            "2027",
+            "(405, 405, 1)",
+            "(266, 405, 12)"
+          ],
+          [
+            "R3_N50000_d1500",
+            "burst_len",
+            "avid_r2d2",
+            "2027",
+            "(4539, 4539, 1)",
+            "(2395, 4539, 56)"
+          ],
+          [
+            "R7_W512_d1024",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(431, 431, 1)",
+            "(302, 431, 11)"
+          ],
+          [
+            "R3_N50000_d256",
+            "burst_len",
+            "joint_dp_proj",
+            "2029",
+            "(2213, 4461, 195)",
+            "(2178, 4461, 194)"
+          ],
+          [
+            "R7_W1024_d1026",
+            "burst_len",
+            "joint_dp_proj",
+            "2028",
+            "(411, 411, 1)",
+            "(288, 411, 6)"
+          ]
+        ]
+      }
+    },
+    "main_v2_collection": {
+      "copied_main_logs_and_reports": 29,
+      "copied_main_plots": 18
+    }
+  },
+  "artifacts": {
+    "V2-logs/g5_dual_clone_hashes.json": {
+      "bytes": 1969,
+      "sha256": "15d2bd70517792cb46d09399592e4c5f7e34f0a422875924468ef678cdee2b78"
+    },
+    "V2-logs/g5_dual_clone_repro.md": {
+      "bytes": 682,
+      "sha256": "7b6c72046a98ac7d53d7e55c033c1e4694355ebee84a440d73a98b11cd825ba0"
+    },
+    "V2-logs/logs/AVID_Publication_Gate_Report.md": {
+      "bytes": 6365,
+      "sha256": "91e092b95364ff1faf5c7655dc914a78e5df73a8b6174e1e6c479a173bb2ce7d"
+    },
+    "V2-logs/logs/AVID_Statistical_Acceptance_Report.md": {
+      "bytes": 3068,
+      "sha256": "937f1d47ad3cdf3203d18529775d0537218daea28445004498195b041ad8e549"
+    },
+    "V2-logs/logs/AVID_Statistical_Report.md": {
+      "bytes": 5602,
+      "sha256": "64b870019687ce4f0feeee141b003f399f00b3551b5f94a4ed0e09fd14928aec"
+    },
+    "V2-logs/logs/checkpoints/checkpoint_logs_manifest.json": {
+      "bytes": 2281,
+      "sha256": "cc3461da513a20ed3d7d247feac0b1a6ed4225ac4f951c10ff98f65ccc960a5f"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_05m.jsonl": {
+      "bytes": 17683,
+      "sha256": "b26cfc46df471d0b2a6b857b9c29de56d5638f7a47e1a6f74727a97b925f7452"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_10m.jsonl": {
+      "bytes": 35437,
+      "sha256": "a0ef56807ba1d3bd80ad2a2876b4a839e7e960936c09a0487ca9c89b7c66076a"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_15m.jsonl": {
+      "bytes": 53805,
+      "sha256": "1bf3152288a3ac0279b75c3191c06cc668a55c3de3745ee5684143e1a3686608"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_20m.jsonl": {
+      "bytes": 72192,
+      "sha256": "9b376083222f53cb67357afedaf04a63a82a5a968e0746c742d36ce3eb78ff60"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_25m.jsonl": {
+      "bytes": 90032,
+      "sha256": "414079af99e9996a208ea7d3cec63fa3570dd11cd6578ec4fa880199b5fa8259"
+    },
+    "V2-logs/logs/checkpoints/soak_checkpoint_30m.jsonl": {
+      "bytes": 108523,
+      "sha256": "c68bcc578594052c6f6a767545009e3357cb1b72bde8406a9a23d0ca1a1198de"
+    },
+    "V2-logs/logs/checkpoints/stage_01_02_validators_provenance.log": {
+      "bytes": 1921,
+      "sha256": "14b111fd75afa582d9c76cd6a322903a55efbc1b987a17723e7200e0a44f9fa2"
+    },
+    "V2-logs/logs/checkpoints/stage_03_05_cpp_verilator_bridge.log": {
+      "bytes": 6568,
+      "sha256": "b0ec308ae1384ca5a4ed0d401d4a6e841df6ee2434f3ff35d469a636dd168f39"
+    },
+    "V2-logs/logs/checkpoints/stage_06_qemu_pytest_baseline.log": {
+      "bytes": 19926,
+      "sha256": "dc11bb49dd5dd104355fb1b42c18c9b8f19c80aa87d317fbce264df78c2fff89"
+    },
+    "V2-logs/logs/checkpoints/stage_07_09_scientific_campaign.log": {
+      "bytes": 254,
+      "sha256": "01cec70e043e1350510e8fb66c1d02549698eea04ebdbedfcaa00ad09d19d08e"
+    },
+    "V2-logs/logs/checkpoints/stage_10_11_analysis_and_groups.log": {
+      "bytes": 7108,
+      "sha256": "5119b180483d83cf51cba3dc30651d7e3bce54558113905930cea8d4dd836e01"
+    },
+    "V2-logs/logs/checkpoints/stage_12_13_modular_pytest.log": {
+      "bytes": 410,
+      "sha256": "97f90b7c3ea02898274ae08853c241c8e75705a403d09511d1b222a733dc1d39"
+    },
+    "V2-logs/logs/checkpoints/stage_post_soak_pytest_00_15.log": {
+      "bytes": 180,
+      "sha256": "b1aa4c4251ac884e0c65d1cf6be2a0f5d7055050b539589577de4df7c60ce4f3"
+    },
+    "V2-logs/logs/f10_out/f10_base2030_n24.json": {
+      "bytes": 6200,
+      "sha256": "ad8f34f9f03934c83f21dd16f38b67b16ce39feb8e022a32bc90e3965617dccc"
+    },
+    "V2-logs/logs/final_run_manifest.json": {
+      "bytes": 1640,
+      "sha256": "2a1db1da809933426eb9f08f59fb92e1d7348938847e6bddacbf6ad4d6fb8d52"
+    },
+    "V2-logs/logs/group_a.log": {
+      "bytes": 30,
+      "sha256": "fdd12c68ed495aea15cdc402234f6b846784130b2e066f4781f7469b6d46168c"
+    },
+    "V2-logs/logs/group_b.log": {
+      "bytes": 30,
+      "sha256": "e89bbd1251d420642d59c9d1d07766eb4e07b2cd728e52ae82c05b7b2b12a49f"
+    },
+    "V2-logs/logs/group_c.log": {
+      "bytes": 30,
+      "sha256": "b71b82b0868dfafd02dee8dcb66017872d63431031730e8a71bdab12b58d2925"
+    },
+    "V2-logs/logs/group_ef.log": {
+      "bytes": 3965,
+      "sha256": "4b47781455793bd7101f6b2444a7c3796d7b0ea9e0b1a757ab02f9131e12ac34"
+    },
+    "V2-logs/logs/long_horizon_simulator_soak.log": {
+      "bytes": 8211,
+      "sha256": "e8f16b50cfa503671f41573d5470f2d111287e9951ff4e93f2d72872f6bbd6f4"
+    },
+    "V2-logs/logs/long_horizon_soak_summary.json": {
+      "bytes": 3000,
+      "sha256": "dfcb3cebbf6fa5c3816af5ea8a15a3e9b1042f3b73b53cda9dcf6f8d15ce70d3"
+    },
+    "V2-logs/logs/publication_gate_28de0ed.log": {
+      "bytes": 39900,
+      "sha256": "cc96c1e0d4b38aebe9fd56eac74d432eef5d4543a6c9fe276cb3466a2ada30a1"
+    },
+    "V2-logs/logs/publication_gate_c0f4bc5.log": {
+      "bytes": 38701,
+      "sha256": "97a95df2bee22adf657d6e30ca669eb41861555dfd4611086ccade1368500823"
+    },
+    "V2-logs/logs/publication_gate_d79a3e9.log": {
+      "bytes": 36940,
+      "sha256": "21da7396ae4a4de32f97bad64fb0a46e8dfad8dadd7653a133cc5236106e7f71"
+    },
+    "V2-logs/logs/publication_gate_fa4f937.log": {
+      "bytes": 38055,
+      "sha256": "445be5993902534cb55625a2c760f69e80dd2c8eab395c55fa696b33f1ede56c"
+    },
+    "V2-logs/logs/research_publication_gate.log": {
+      "bytes": 6464,
+      "sha256": "0003059f85b7cf4fa55bb43e79ea6f37112219f746d5c05e651cdb7f47060207"
+    },
+    "V2-logs/logs/sachin_exact_model.log": {
+      "bytes": 576,
+      "sha256": "1f73ac48ed729813902f3a98a87b72d9f89dc426b74ec8af633e62a90152589f"
+    },
+    "V2-logs/logs/sachin_f10.log": {
+      "bytes": 339,
+      "sha256": "74cccbb82fe95e381a8099bc7513eb4530c55334354a233bca537dedaaf27825"
+    },
+    "V2-logs/logs/sachin_recheck_compare.log": {
+      "bytes": 1390,
+      "sha256": "90089c1298ab775a7bb7c4a9665340ddbeea3a2f6a3e21196973196026f5b8a1"
+    },
+    "V2-logs/logs/sachin_recheck_run.log": {
+      "bytes": 340,
+      "sha256": "afea534d394be4fbb94f9156775819b746fe42445122fc08a1f9afcd27e2c85f"
+    },
+    "V2-logs/logs/sachin_selftest.log": {
+      "bytes": 1181,
+      "sha256": "1bc1820466119c5a0e13fcb1f66827b2af348f60086d4f40ad87806d4276e49f"
+    },
+    "V2-logs/logs/sachin_t1_check.log": {
+      "bytes": 1103,
+      "sha256": "d93324bdf1c09c80f995f6b6c886cb8423ea1ce1373f4ffe2c5b357e819a2e37"
+    },
+    "V2-logs/logs/sachin_t1_jobs.log": {
+      "bytes": 256,
+      "sha256": "9e896822c40a0fd2a3bc3f147338c0752988c4b9e01622d46e4d42416515cf67"
+    },
+    "V2-logs/logs/sachin_t1_run.log": {
+      "bytes": 382,
+      "sha256": "4b2e2afbea1f71cd29c789b8d5f74cdc72c072531f9067350a1f0a694c3ea5a1"
+    },
+    "V2-logs/logs/sachin_t1_verdict.json": {
+      "bytes": 918,
+      "sha256": "290e70d75830a7f1671e9b94cc4c12aa7dace2fa2a01e138b447c1148beacc5e"
+    },
+    "V2-logs/logs/sachin_t2_check.log": {
+      "bytes": 2353,
+      "sha256": "9edeeb44ca781fd0ff5add79d6ff9405f500602520e3ece7ed838958a43dab80"
+    },
+    "V2-logs/logs/sachin_t2_jobs.log": {
+      "bytes": 254,
+      "sha256": "6557f9f93c8602018d696f45be3c8c0f6a58596d3410173f546daa6b394b92f4"
+    },
+    "V2-logs/logs/sachin_t2_run.log": {
+      "bytes": 381,
+      "sha256": "1c59312ccab22005e2684c6977b017cdc9fcd9758f9335f4226389d7818e9f51"
+    },
+    "V2-logs/logs/sachin_t2_verdict.json": {
+      "bytes": 2213,
+      "sha256": "06598b52d20ba84b86dc5a88e1ed1cfbf943775bdf39cb0f417d5eb8d6315195"
+    },
+    "V2-logs/logs/sachin_t3_check.log": {
+      "bytes": 1231,
+      "sha256": "a73d5bd21a6eeb6b5db1c58a5296c0f6adb180d8d1edb3e0752711bc4b65b962"
+    },
+    "V2-logs/logs/sachin_t3_jobs.log": {
+      "bytes": 256,
+      "sha256": "719f9917ef7f2ccf03feed1bcfdfe09590449e957c892e3cfd6c65bbbb4f01a2"
+    },
+    "V2-logs/logs/sachin_t3_run.log": {
+      "bytes": 382,
+      "sha256": "5dfd48465ed7f65efa32d1655c2760606b10e86a9a04699a7147a2b6ef805a52"
+    },
+    "V2-logs/logs/sachin_t3_verdict.json": {
+      "bytes": 1029,
+      "sha256": "2a9ec2f8dc8c0d9af6cf10c88a0c12a6f48e56b86645dcdbbb5f40930097cd39"
+    },
+    "V2-logs/logs/sachin_t4_check.log": {
+      "bytes": 682,
+      "sha256": "db77a1ae5430976cb73ad2a6196fa9e7b5f953fff7c7d8e2c45568d7cc093f13"
+    },
+    "V2-logs/logs/sachin_t4_jobs.log": {
+      "bytes": 323,
+      "sha256": "c47ed3cdd310f341ded6ef13ffa19ab5051226c71cc7e0ce0b4901e38db59fd8"
+    },
+    "V2-logs/logs/sachin_t4_run.log": {
+      "bytes": 382,
+      "sha256": "aaca11e9b50e4d308fbc2a394f49c3b481e8442548198b104033919aa91f82b7"
+    },
+    "V2-logs/logs/sachin_t4_verdict.json": {
+      "bytes": 445,
+      "sha256": "234c8aa74f460b5f5d9a5de631e0cf665e4ddc42aef7dbc3d0aa01accbd93671"
+    },
+    "V2-logs/logs/sachin_t5_check.log": {
+      "bytes": 1029,
+      "sha256": "4cb97cb40e814a493f0a80145950c92b5419fea7843e7dc034d15d9f2f63b35d"
+    },
+    "V2-logs/logs/sachin_t5_jobs.log": {
+      "bytes": 258,
+      "sha256": "f001efa11dbccfb1fd6dfe5e5ea30c35616eb5432fc6923119e6e08af8c70e0f"
+    },
+    "V2-logs/logs/sachin_t5_run.log": {
+      "bytes": 469,
+      "sha256": "0a3f48174e0b58ae2a4402c1bde300f8dfae336174170cf0956e0242f9e9f2bd"
+    },
+    "V2-logs/logs/sachin_t5_verdict.json": {
+      "bytes": 785,
+      "sha256": "ce3bd6fe34a4bf712470adca327af0475803e18950094c5f4393ce7a2acc05bf"
+    },
+    "V2-logs/logs/sachin_task25.log": {
+      "bytes": 542,
+      "sha256": "7f4a5aad5d15d2b9f0b10c664e094beb6db2ce2463de63b3ac23a3570e2172d9"
+    },
+    "V2-logs/logs/sachin_v2_summary.json": {
+      "bytes": 11908,
+      "sha256": "9e6d95f51a3a93b781c20df970746f91b716bf821c6f7267bb195b9e3fd58067"
+    },
+    "V2-logs/logs/task25_v2_runs.json": {
+      "bytes": 17820,
+      "sha256": "58650bad53563d3d7ed1868e09f64a74ce47724e8afd7bd016300151b55ec8fb"
+    },
+    "V2-logs/plots/fig01_groupA_noise_validity_and_ood.png": {
+      "bytes": 577502,
+      "sha256": "4cf27df7a604363fa99949db46ee4e84079fcffca0d8ee1517728ba22becc60c"
+    },
+    "V2-logs/plots/fig02_groupB_adaptive_performance_and_cis.png": {
+      "bytes": 774858,
+      "sha256": "76d5404651f6178949a29dca55612f208e7515622636e3dd8daf79bb2a2d630a"
+    },
+    "V2-logs/plots/fig03_groupC_bayesian_sufficiency_and_temporal_svd.png": {
+      "bytes": 841181,
+      "sha256": "3d43887af34d7e4766352097321a632603574d74be2138b46a72d63a0da849c5"
+    },
+    "V2-logs/plots/fig04_groupE_rtl_correctness_and_dualloop_isolation.png": {
+      "bytes": 663126,
+      "sha256": "b7b56e80212f6ce885883fe29bf6f895e351a31ad90a45bca17cb5b3c70ac496"
+    },
+    "V2-logs/plots/fig05_groupF_full_system_closedloop_and_timescales.png": {
+      "bytes": 861255,
+      "sha256": "61d6a00616302f254e4f20bda9734e4f21fdbf85298cacc642c3651dc0193073"
+    },
+    "V2-logs/plots/fig06_checklist_window_regret_and_distance_scaling.png": {
+      "bytes": 547870,
+      "sha256": "1b47319a4554a18c57c64b17b331cc56fa436ba20e3447b1820730fb38afafd2"
+    },
+    "V2-logs/plots/fig07_s1_power_and_s2_sensitivity.png": {
+      "bytes": 228613,
+      "sha256": "78a725cba7df5ab83bab068bdd74d80886868e4e7ad2fe1bba7c8d863c645705"
+    },
+    "V2-logs/plots/fig08_s4_parameter_recovery_and_s5_matrix.png": {
+      "bytes": 267499,
+      "sha256": "2fc260c09833f9b96a5ef16a1ebe6ef957685c6e7a15b648b29fd60d421f4f81"
+    },
+    "V2-logs/plots/fig_alias_mirror.png": {
+      "bytes": 39239,
+      "sha256": "25807cf778eed6666fcc76583c9f2dc73e6444a8cce2f7ec0d388e438920b0b5"
+    },
+    "V2-logs/plots/fig_alias_vs_time.png": {
+      "bytes": 85244,
+      "sha256": "1f64ceffa4c0b2097693868d547f1dbb7611d62911ee4cca552ecce0b943817e"
+    },
+    "V2-logs/plots/fig_campaign_ablation.png": {
+      "bytes": 62196,
+      "sha256": "e16db2b9c501b0e8aa45e266f0b1d5c23083ad1982d3a6e8aaabb05964542e0e"
+    },
+    "V2-logs/plots/fig_campaign_calibration_budget.png": {
+      "bytes": 66458,
+      "sha256": "36a024c105b062cfe5f62a33aacb04b016cd1d4593fc3c8cfff8b3f9fded2488"
+    },
+    "V2-logs/plots/fig_campaign_spatial_correlation.png": {
+      "bytes": 85205,
+      "sha256": "8e438d0f47de14f5e7439b9bf977d91b1320f15bfd27cd1ff130768c191b4701"
+    },
+    "V2-logs/plots/fig_decoder_reachability.png": {
+      "bytes": 63896,
+      "sha256": "8bdb4b0ce83da6db832d12a7db418ef53b308f81f3c4200435fc97f093b9733c"
+    },
+    "V2-logs/plots/fig_gap_decomposition.png": {
+      "bytes": 54387,
+      "sha256": "7ea606eaee18062a30f95a553a85feed0f79f62e21ac3a52964283c58def0e6c"
+    },
+    "V2-logs/plots/fig_heldout_aliases.png": {
+      "bytes": 164727,
+      "sha256": "4f42dfadd2f77f533ec9cf91a41a7e58231206cba4e52b0d9f3f69b3ddb7b172"
+    },
+    "V2-logs/plots/fig_label_budget.png": {
+      "bytes": 59164,
+      "sha256": "c48ed057b398568853ca9f714b4b0615dafc1985303c123ef074369e6500313d"
+    },
+    "V2-logs/plots/fig_label_noise.png": {
+      "bytes": 64362,
+      "sha256": "4a377690af6be1c2e7cf5ab193d614496120da14c26af5a30419d16527c0ee98"
+    },
+    "V2-logs/plots/fig_sachin_f10_task25_v2.png": {
+      "bytes": 143067,
+      "sha256": "fe8e650bccad1e96df84237cee9dd880728661a49c3ddfdbb56d98afeae2113a"
+    },
+    "V2-logs/plots/fig_sachin_recheck_head_parity.png": {
+      "bytes": 87468,
+      "sha256": "d76b657a43f9cd5f43dd6d44a39fa8dcc7dc281aeb2a0d729b6dddce5084f1a9"
+    },
+    "V2-logs/plots/fig_sachin_t1_alias_trap.png": {
+      "bytes": 97277,
+      "sha256": "d885f65ce302b2829e86cfda8fde696e2940cab89845bff35669d57bbc51e6d8"
+    },
+    "V2-logs/plots/fig_sachin_t2_commit_delay.png": {
+      "bytes": 182733,
+      "sha256": "ff461b38fcf4b8c7a5ca04f0e3b5362f3cbe43a14d907b18dfc02f587cc81bb8"
+    },
+    "V2-logs/plots/fig_sachin_t3_label_veto.png": {
+      "bytes": 116781,
+      "sha256": "f7b4177f15facbdfc28ae65a1a3c99824f497e1a34fdff76eb371db5ca97cb61"
+    },
+    "V2-logs/plots/fig_sachin_t4_truth_scoring.png": {
+      "bytes": 144480,
+      "sha256": "3e0627a389069cb80b5bf3c99d57b2e9271ab7194410e1acb08b9b17a67b31cc"
+    },
+    "V2-logs/plots/fig_sachin_t5_rtl_invariants.png": {
+      "bytes": 206191,
+      "sha256": "04b403477470661b4a0495ffdd7203432995d3f45fcc6e6d6932a358d057895f"
+    }
+  }
+}
