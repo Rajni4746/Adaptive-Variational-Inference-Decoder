@@ -10,7 +10,7 @@
   [
    "I2 checksum chain",
    "PASS",
-   "0 unaccounted weight changes (checksum changed with no epoch advance); 228 changes are explained by a commit landing between epochs, which the trace does not record"
+   "0 unaccounted weight changes (checksum changed with no epoch advance); 642 changes are explained by a commit landing between epochs, which the trace does not record"
   ],
   [
    "I3 landed commits counted",
@@ -20,7 +20,7 @@
   [
    "I4 silent failure flagged",
    "PASS",
-   "0 of 10 runs that never committed after boot did not raise health_flag"
+   "no run lost all its commits"
   ],
   [
    "I5 RTL equals reference",

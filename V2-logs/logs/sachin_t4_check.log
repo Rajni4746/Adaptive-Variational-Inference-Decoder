@@ -1,0 +1,12 @@
+$ python3 /home/tirthahaque/avid_rc_gate/verification/sachin/roadmap/pipeline_tests/t4_truth_scoring.py check --results /home/tirthahaque/avid_rc_gate/V2-logs/logs/work_t4/t4.results.jsonl --json /home/tirthahaque/avid_rc_gate/V2-logs/logs/sachin_t4_verdict.json
+[exit=0]
+--- STDOUT ---
+T4: truth scoring in replay
+  [PASS        ] C1 replayed the intended file: every record carries the file hash (compare with the jobs list)
+  [PASS        ] C2 sidecar scoring: static LER 8.998% vs exact 8.828% (z = +1.7, limit 4, n=81920)
+  [PASS        ] C3 zeros refused: all 40 runs refused to score
+  [PASS        ] C3 seqno refused: all 40 runs refused to score
+  => PASS
+
+--- STDERR ---
+

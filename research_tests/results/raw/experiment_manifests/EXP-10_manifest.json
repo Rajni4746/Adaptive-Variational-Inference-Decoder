@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-10",
-  "run_id": "avid_campaign_20261210T104111Z_d79a3e90",
-  "git_commit": "d79a3e90774d63bc5aa344ee53c479fcda93774f",
+  "run_id": "avid_campaign_20261211T060952Z_818db2c8",
+  "git_commit": "818db2c89851f87397ea00b8982c1240d94c84bc",
   "git_branch": "HEAD",
   "working_tree_clean": true,
   "dirty_diff_sha256": null,
@@ -15,7 +15,7 @@
   "scipy_version": "1.17.1",
   "hostname": "cs-198042033213-default",
   "random_seed": 1101,
-  "created_at_utc": "2026-12-10T10:42:05.696692+00:00",
+  "created_at_utc": "2026-12-11T06:10:47.241608+00:00",
   "experiment_parameters": {
     "name": "short_burst_detection_lag",
     "purpose": "measure_unavoidable_detection_delay_under_short_burst",
