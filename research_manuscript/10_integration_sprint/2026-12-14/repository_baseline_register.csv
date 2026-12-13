@@ -1,0 +1,10 @@
+Record_ID,Component,Reference,Commit_or_Hash,Status
+RB001,Canonical repository,Teraformer09/Adaptive-Variational-Inference-Decoder,NA,PROPOSED
+RB002,Integration branch,AVID_EPJ_Patches,NA,APPROVAL_PENDING
+RB003,RC tag,AVID_UNIFIED_RC_2026-12-11,dbe08b99bed8dfb78f9cac89eb0714a8929b9ee8,TAG_VERIFIED
+RB004,RC source code,AVID unified RC,818db2c89851f87397ea00b8982c1240d94c84bc,RECORDED
+RB005,Manuscript branch,manuscript-consolidation,b15126a827623029a9dd4cd32dd99dd06320d2ac,VERIFIED
+RB006,Campaign experiment,EXP01_TO_EXP11,d79a3e90774d63bc5aa344ee53c479fcda93774f,MANIFEST_RECORDED
+RB007,R2D2 checkpoint,SHA256,4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da,HASH_AND_SIZE_VERIFIED
+RB008,Independent recheck,2026-12-08,7899c4e,REPORT_RECORDED
+RB009,Source evidence snapshot,V2 evidence,55cd8a437b7611155b8f2f10e42a8dba4bf7ebac,REGISTER_RECORDED

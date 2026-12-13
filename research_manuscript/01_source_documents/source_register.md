@@ -82,3 +82,59 @@ Snapshot commit: `55cd8a437b7611155b8f2f10e42a8dba4bf7ebac`
 | SRC015 | `V2-logs/logs/sachin_t5_verdict.json` | `d40c620c1ea9b5ad0095a714f49275602fe7dae94c5ce444074abb1bb8b4eb97` |
 | SRC016 | `V2-logs/logs/long_horizon_soak_summary.json` | `3d7d26f694e4a53108d8c7185d05d3efcd3943ff7bdec0497588a80790b3ae99` |
 | SRC017 | `V2-logs/logs/final_run_manifest.json` | `07e056737f88c886d033b2cb383cdb4b9bdd73235acf37deef13549310dd5509` |
+
+## 14 December Integration Evidence
+
+| Source ID | Document | Contribution |
+|---|---|---|
+| SRC018 | latest_v2_evidence/t4_verdict.json | Replay truth-scoring and invalid-label rejection |
+
+### SRC018 Frozen Provenance
+
+- RC tag: AVID_UNIFIED_RC_2026-12-11
+- Results commit: dbe08b99bed8dfb78f9cac89eb0714a8929b9ee8
+- Original path: V2-logs/logs/sachin_t4_verdict.json
+- SHA-256: 234c8aa74f460b5f5d9a5de631e0cf665e4ddc42aef7dbc3d0aa01accbd93671
+- Archived verdict: PASS
+- Local and frozen artifact hashes: MATCH
+- Fresh independent reproduction: PENDING
+
+All five archived pipeline verdicts are now available.
+Archived acceptance does not establish fresh independent reproduction.
+
+## Latest Sprint Reports — 11–12 December 2026
+
+### SRC019 — Sachin Independent Reproduction Report
+File: AVID_Sachin_Sprint_Report_5-11Dec.pdf
+Date: 12 December 2026
+Reproduction revision: 282d616
+Publication gate revision: 818db2c
+Evidence: T1-T5 PASS, 40/40 fresh-seed checks,
+870 byte-identical published records.
+Independent full publication gate: FAIL.
+Source availability: Externally supplied PDF.
+Repository PDF copy: Not stored.
+
+### SRC020 — Final Implementation and Patch Evidence
+File: AVID-Dec-11_Report - Final Patch References.pdf
+Date: 11 December 2026
+Branch: AVID_EPJ_Patches
+Code revision: 818db2c
+Results archive: dbe08b9
+Evidence: Five-layer implementation, interface
+contracts, applied patches and limitations.
+Source availability: Externally supplied PDF.
+Repository PDF copy: Not stored.
+
+### SRC021 — Dhaya Oracle and Calibration Report
+File: G2_and_Calibiration.pdf
+Date: 12 December 2026
+Branch: coset-oracle
+Revision: 93d5ed9
+Evidence: 32-state oracle, G2 cross-check,
+calibration rules and data isolation.
+Unit tests: 170 passed, 3 skipped.
+Source availability: Externally supplied PDF.
+Repository PDF copy: Not stored.
+
+PDF hashes: Not recorded in the repository.

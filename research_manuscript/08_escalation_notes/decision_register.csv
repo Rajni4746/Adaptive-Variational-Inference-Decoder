@@ -13,3 +13,10 @@ D011,I020,Reconcile hot-single degradation with TOST equivalence,Supervisor,PEND
 D012,I021;I022,Correct C9 LER narrative and reconcile F10 confidence intervals,Research Lead,PENDING,PENDING
 D013,I023,Approve version-specific experimental classification,Technical Lead,PENDING,PENDING
 D014,I024,Review individual verdicts and archived run provenance,Verification Lead,PENDING,PENDING
+D015,I026,"Approve canonical repository, branch and exact RC revision.",Supervisor,PENDING,PENDING
+D016,I027,Review independent publication gate failure and numerical threshold discrepancy.,Verification Lead,PENDING,PENDING
+D017,I028,Approve shared calibration record format and Rule A/B/AB interface.,Technical Lead,PENDING,PENDING
+D018,I029,Review independent T1-T5 reproduction and raw evidence provenance.,Verification Lead,PENDING,PENDING
+D019,I030,Approve five-layer interface specification and execution order.,Technical Lead,PENDING,PENDING
+D020,I031,Review verified checkpoint identity and successful 82-D runtime demonstration.,Technical Lead,PENDING,PENDING
+D021,I032,Review initial calibration output failure and successful fresh-build retest.,Dr. Kurunandan Jain,PENDING,
