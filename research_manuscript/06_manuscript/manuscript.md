@@ -306,6 +306,33 @@ calibration and evaluation seeds for its protocol.
 
 Evidence: E028, E036, E043.
 
+
+### 5.2 Integrated Logical-Bit Calibration Protocol
+
+Local integrated verification used the R2D2 V2
+controller with an 82-dimensional observation space.
+
+Three calibration rules were evaluated:
+veto, hybrid_a and hybrid_ab.
+
+The experimental matrix comprised three scenarios,
+two labelled budgets (256 and 512), and four seeds
+(6111-6114), yielding 72 experiments.
+
+Each experiment used 4096 evaluation rounds
+and a 256-round estimation window.
+
+The logical-bit calibration observations were
+generated through simulation. Bridge-4 calibration
+was disabled.
+
+Logical error rates were calculated from raw
+failure counts. Runtime traces were checked for
+epoch progression and checksum continuity.
+
+These experiments constitute local verification
+using existing seeds, not independent acceptance.
+
 ## 6. Results
 
 ### 6.1 Full-System Closed-Loop Evaluation
@@ -392,6 +419,36 @@ resolution of all operational limitations.
 Evidence: E015, E016.
 
 Candidate figure: F017.
+
+
+#### Integrated Calibration Verification
+
+The fresh local experiment matrix completed
+72 runs and 294912 RTL decoding transactions.
+
+Hybrid AB produced the following mean logical
+error rates across four seeds:
+
+| Scenario | Static (%) | 256 labels (%) | 512 labels (%) |
+|---|---:|---:|---:|
+| Matched single | 3.5828 | 3.6987 | 3.7476 |
+| Held-out single | 4.9072 | 4.9072 | 4.9072 |
+| Held-out multi-pair | 16.0034 | 5.5664 | 5.4688 |
+
+The held-out multi-pair scenario achieved
+approximately 65.22% and 65.83% relative
+LER reduction at 256 and 512 labels respectively.
+
+Matched-single regression remained at
+0.1160 and 0.1648 percentage points.
+
+All 72 runtime traces passed the implemented
+consistency checks, covering 1236 trace records,
+with zero epoch or checksum continuity errors.
+
+These results do not establish statistical
+equivalence or universal elimination of
+single-error regression.
 
 ### 6.5 Reinforcement-Learning Contribution
 
@@ -721,6 +778,24 @@ experimental evidence and regenerated figure artifacts.
 
 The archived acceptance verdicts do not close these
 scientific or publication review issues.
+
+
+### 10.1 Integrated Calibration Limitations
+
+The integrated calibration evaluation remains
+subject to the following limitations:
+
+- Residual matched-single performance regression.
+- Four existing evaluation seeds per condition.
+- Simulated rather than physical logical readout.
+- Incomplete logical calibration record identity.
+- Calibration traces report calibration_id as cal_none.
+- Complete calibration-to-correction latency is
+  not established by label sampling time alone.
+- Runtime model parameter-count discrepancy
+  requires reconciliation.
+- Independent integrated reproduction and
+  supervisor acceptance remain pending.
 
 ## 11. Conclusion
 

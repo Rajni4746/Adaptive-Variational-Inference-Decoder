@@ -138,3 +138,45 @@ Source availability: Externally supplied PDF.
 Repository PDF copy: Not stored.
 
 PDF hashes: Not recorded in the repository.
+
+## Integrated Calibration Evidence — Task 15
+
+### SRC022 — Local Integrated Calibration Experiments
+
+Execution date: 14 December 2026
+Scheduled task: 15 December 2026
+Branch: manuscript-consolidation
+
+Evidence directory:
+research_manuscript/10_integration_sprint/2026-12-15/
+
+Primary artifacts:
+- fresh_experiments/integrated_run_results.csv
+- fresh_experiments/integrated_performance_summary.csv
+- fresh_experiments/runtime_trace_validation.csv
+- fresh_experiments/full_results/manifest.json
+
+Results: 72 experiments, 294912 RTL transactions,
+1236 epoch trace records and 72/72 trace consistency checks.
+
+Independent acceptance: PENDING.
+
+### SRC023 — Archived Calibration Rule Comparison
+
+Source: docs/calibration/results/rule_comparison_full.csv
+
+Evidence: Mathematical comparison of calibration rules
+across 16 fixtures and multiple label budgets.
+
+Selected records: 96 at 256 and 512 labels.
+
+### SRC024 — Archived Calibration Budget Analysis
+
+Source:
+research_tests/results/processed/calibration_budget_analysis.json
+
+Experiment: EXP-05
+Evidence: Six calibration budgets, LER and elapsed time.
+
+Archived evidence is separate from the fresh integrated
+runtime experiments.

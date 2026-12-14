@@ -1,0 +1,9 @@
+{
+  "execution_date": "2026-12-14",
+  "git_commit": "d915effee58de5ad60c7e819349f266b3d54fd25",
+  "daemon_sha256": "f2f4d32ee5a2ddcdca68d62d8bd6abb238ed2c252849a9281278fc9df6816914",
+  "bridge_sha256": "5efb5d48fc425686cfca6ec8a850fa536b804c8b73241461fa2e1addcb2f1e4b",
+  "rounds": 4096,
+  "window": 256,
+  "evidence_type": "LOCAL_RUNTIME_VERIFICATION"
+}
