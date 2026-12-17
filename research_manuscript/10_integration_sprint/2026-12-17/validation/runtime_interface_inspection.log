@@ -1,0 +1,365 @@
+===== SYSTEM ARCHITECTURE =====
+x86_64
+===== DAEMON BINARY =====
+software/build_dec14/avid_daemon: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fa14abc306ffb925501f32b63724d37520c0829d, for GNU/Linux 3.2.0, not stripped
+f2f4d32ee5a2ddcdca68d62d8bd6abb238ed2c252849a9281278fc9df6816914  software/build_dec14/avid_daemon
+===== V2 CHECKPOINT =====
+4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da  checkpoints/v2/r2d2_v2_trained.bin
+===== VERILATOR BRIDGE =====
+./emulator/bridge/build/test_bridge_transactions
+./emulator/verilator/models/obj_bridge/avid_cosim_bridge
+./emulator/verilator/models/test_bridge_transactions
+./emulator/verilator/models/avid_cosim_bridge
+===== STIMULUS GENERATOR =====
+def generate_canonical_stimulus(
+    trial_id: str,
+    seed: int,
+    num_rounds: int = 1024,
+    noise_family: str = "hot_pair",
+    correlation_strength: float = 0.08,
+    hot_pair_idx: int = 3,
+    readout_flip_prob: float = 0.002,
+    dropout_prob: float = 0.0,
+    round_period_ns: float = 1000.0,
+    epoch_size: int = 256,
+) -> StimulusBundle:
+    """Generate deterministic matched stimulus + separated truth records + binary container."""
+    if num_rounds <= 0:
+        raise ValueError("num_rounds must be > 0")
+    rng = np.random.default_rng(int(seed))
+    events: List[SyndromeEventRecord] = []
+    truth: List[TruthRecord] = []
+    words = np.zeros(num_rounds, dtype="<u8")
+
+    for r in range(num_rounds):
+        tz, tx = _regime_theta_at_round(
+            noise_family=noise_family,
+            round_idx=r,
+            total_rounds=num_rounds,
+            strength=correlation_strength,
+            hot_pair_idx=hot_pair_idx,
+        )
+===== STIMULUS EXPORT =====
+def export_stimulus_bundle(bundle: StimulusBundle, out_dir: Path) -> Dict[str, Path]:
+    """Export canonical binary packet container, separate truth JSONL/U16 sidecar, and provenance manifest."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    bin_path = out_dir / f"{bundle.trial_id}.stim.bin"
+    truth_u16_path = out_dir / f"{bundle.trial_id}.truth.u16"
+    events_path = out_dir / f"{bundle.trial_id}.events.jsonl"
+    truth_path = out_dir / f"{bundle.trial_id}.truth.jsonl"
+    manifest_path = out_dir / f"{bundle.trial_id}.manifest.json"
+
+    bin_path.write_bytes(bundle.container_bytes)
+    truth_u16_bytes = np.array([int(t.err_z_mask) & 0x1FF for t in bundle.truth], dtype="<u2").tobytes()
+    truth_u16_path.write_bytes(truth_u16_bytes)
+    events_path.write_text(
+        "\n".join(json.dumps(asdict(e), sort_keys=True) for e in bundle.events) + "\n",
+        encoding="utf-8",
+    )
+    truth_path.write_text(
+        "\n".join(json.dumps(asdict(t), sort_keys=True) for t in bundle.truth) + "\n",
+        encoding="utf-8",
+    )
+    manifest = {
+        "trial_id": bundle.trial_id,
+        "seed": bundle.seed,
+        "noise_family": bundle.noise_family,
+        "num_rounds": bundle.num_rounds,
+        "generator_version": bundle.generator_version,
+        "parameters": bundle.parameters,
+        "binary_sha256": bundle.binary_sha256,
+        "truth_u16_sha256": hashlib.sha256(truth_u16_bytes).hexdigest(),
+        "binary_bytes": len(bundle.container_bytes),
+        "packet_count": len(bundle.packet_words),
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return {
+        "bin": bin_path,
+        "truth_u16": truth_u16_path,
+        "events": events_path,
+        "truth": truth_path,
+        "manifest": manifest_path,
+    }
+
+
+def replay_stimulus_binary(bin_path: Path) -> Dict[str, Any]:
+    """Read an exported 0xAAEC0001 binary stimulus stream and verify hash and packet monotonicity."""
+    raw = bin_path.read_bytes()
+    if len(raw) < STREAM_HEADER_STRUCT.size:
+        raise ValueError(f"Binary stimulus shorter than header: {len(raw)} bytes")
+    magic, num_pkts, is_u64, n_cx, n_cz, dist, version = STREAM_HEADER_STRUCT.unpack_from(raw, 0)
+    if magic != STREAM_MAGIC or is_u64 != 1 or n_cx != 4 or n_cz != 4 or dist != 3:
+        raise ValueError(f"Invalid stimulus header magic=0x{magic:08x} is_u64={is_u64} d={dist}")
+    payload = raw[STREAM_HEADER_STRUCT.size :]
+    if len(payload) != num_pkts * 8:
+        raise ValueError("Stimulus packet byte size mismatch")
+    words = np.frombuffer(payload, dtype="<u8")
+    packets = [unpack_packet_u64(int(w)) for w in words]
+    return {
+        "version": int(version),
+        "num_packets": int(num_pkts),
+        "distance": int(dist),
+        "n_cx": int(n_cx),
+        "n_cz": int(n_cz),
+        "binary_sha256": hashlib.sha256(raw).hexdigest(),
+        "packets": packets,
+        "s_x": np.array([p.s_x for p in packets], dtype=np.uint8),
+        "s_z": np.array([p.s_z for p in packets], dtype=np.uint8),
+    }
+===== DAEMON STIMULUS INPUT =====
+        avid_hal_set_timeout_ms(&g_hal, hal_timeout_ms);
+    }
+
+    FILE *stim_fp = nullptr;
+    uint64_t stim_pkts_in_file  = 0ULL;
+    uint64_t stim_wrap_idx      = 0ULL;
+    long     stim_payload_offset = 0L;
+    bool     stim_has_header    = false;
+    if (stim_bin_path && stim_bin_path[0] != '\0') {
+        stim_fp = std::fopen(stim_bin_path, "rb");
+        if (!stim_fp) {
+            std::fprintf(stderr, "[avid_daemon] Failed to open --stim-bin file: %s\n", stim_bin_path);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        if (std::fseek(stim_fp, 0, SEEK_END) != 0) {
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        long stim_bytes = std::ftell(stim_fp);
+        std::fseek(stim_fp, 0, SEEK_SET);
+        uint8_t probe_hdr[AVID_STREAM_HEADER_BYTES] = {0};
+        size_t n_probe = (stim_bytes > 0)
+                             ? std::fread(probe_hdr, 1, sizeof(probe_hdr), stim_fp)
+                             : 0u;
+        size_t payload_off_zu = 0u;
+        if (stim_bytes <= 0 ||
+            !avid_inspect_stream_container(probe_hdr,
+                                           n_probe,
+                                           static_cast<size_t>(stim_bytes),
+                                           &stim_has_header,
+                                           &payload_off_zu,
+                                           &stim_pkts_in_file)) {
+            std::fprintf(stderr,
+                         "[avid_daemon] Invalid --stim-bin stream container (%ld bytes; must be valid 0xAAEC0001 Stage-6 stream or non-empty multiple of 8 bytes).\n",
+                         stim_bytes);
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        stim_payload_offset = static_cast<long>(payload_off_zu);
+        std::fseek(stim_fp, stim_payload_offset, SEEK_SET);
+    }
+
+    FILE *truth_fp = nullptr;
+    const char *truth_bin_path = truth_bin_str.c_str();
+    if (truth_bin_path && truth_bin_path[0] != '\0') {
+        if (!stim_fp) {
+            std::fprintf(stderr, "[avid_daemon] --truth-bin requires --stim-bin.\n");
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        truth_fp = std::fopen(truth_bin_path, "rb");
+        if (!truth_fp) {
+            std::fprintf(stderr, "[avid_daemon] Failed to open --truth-bin file: %s\n", truth_bin_path);
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        if (std::fseek(truth_fp, 0, SEEK_END) != 0) {
+            std::fclose(truth_fp);
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        long truth_bytes = std::ftell(truth_fp);
+        std::fseek(truth_fp, 0, SEEK_SET);
+        if (truth_bytes <= 0 || (static_cast<size_t>(truth_bytes) % sizeof(uint16_t)) != 0u) {
+            std::fprintf(stderr,
+                         "[avid_daemon] Invalid --truth-bin size (%ld bytes; must be non-empty multiple of 2 bytes).\n",
+                         truth_bytes);
+            std::fclose(truth_fp);
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+        const uint64_t truth_entries = static_cast<uint64_t>(truth_bytes) / sizeof(uint16_t);
+        if (truth_entries != stim_pkts_in_file) {
+            std::fprintf(stderr,
+                         "[avid_daemon] --truth-bin entry count (%llu) does not match --stim-bin packet count (%llu).\n",
+                         (unsigned long long)truth_entries,
+                         (unsigned long long)stim_pkts_in_file);
+            std::fclose(truth_fp);
+            std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+    }
+    const bool have_truth = (!stim_fp) || (truth_fp != nullptr);
+    const char *scoring_source = (!stim_fp) ? "generator_truth" : (truth_fp ? "sidecar" : "none");
+
+    avid_dma_ring_init(&g_dma_ring);
+    ring_init(&g_ring_buf);
+    avid_scheduler_init(&g_scheduler, 16u, static_cast<uint64_t>(window_rounds),
+                        static_cast<uint64_t>(commit_delay_rounds));
+===== CALIBRATION EXPERIMENT =====
+import json
+import os
+import subprocess
+import time
+import hashlib
+import argparse
+from pathlib import Path
+
+ROOT = Path.cwd()
+
+BASE = ROOT / (
+    "research_manuscript/10_integration_sprint/"
+    "2026-12-15/fresh_experiments"
+)
+
+DAEMON = ROOT / "software/build_native/avid_daemon"
+
+BRIDGE = ROOT / (
+    "emulator/verilator/models/avid_cosim_bridge"
+)
+
+assert DAEMON.is_file(), "Daemon missing"
+assert BRIDGE.is_file(), "Bridge missing"
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--full", action="store_true")
+args = parser.parse_args()
+
+OUT = BASE / ("full_results" if args.full else "pilot_results")
+OUT.mkdir(parents=True, exist_ok=True)
+
+manifest = {
+    "execution_date": time.strftime("%Y-%m-%d"),
+    "git_commit": subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip(),
+    "daemon_sha256": hashlib.sha256(
+        DAEMON.read_bytes()
+    ).hexdigest(),
+    "bridge_sha256": hashlib.sha256(
+        BRIDGE.read_bytes()
+    ).hexdigest(),
+    "rounds": 4096,
+    "window": 256,
+    "evidence_type": "LOCAL_RUNTIME_VERIFICATION"
+}
+
+(OUT / "manifest.json").write_text(
+    json.dumps(manifest, indent=2)
+)
+
+def run_experiment(scenario, rule, labels, seed):
+
+    tag = f"{scenario}_{rule}_N{labels}_S{seed}"
+
+    metrics = OUT / f"{tag}.json"
+    trace = OUT / f"{tag}.jsonl"
+    log = OUT / f"{tag}.log"
+
+    sock = Path(f"/tmp/avid15_{os.getpid()}.sock")
+    sock.unlink(missing_ok=True)
+
+    print("Running:", tag, flush=True)
+
+    with log.open("w") as f:
+
+        server = subprocess.Popen(
+            [
+                str(BRIDGE),
+                "--socket", str(sock),
+                "--max-clients", "1"
+            ],
+            stdout=f,
+            stderr=subprocess.STDOUT,
+            cwd=ROOT
+        )
+
+        try:
+            for _ in range(100):
+                if sock.exists():
+                    break
+                time.sleep(0.05)
+
+            assert sock.exists(), "Bridge socket missing"
+
+            cmd = [
+                str(DAEMON),
+                "--backend", "sim",
+                "--socket", str(sock),
+                "--scenario", scenario,
+                "--controller-mode", "avid_r2d2",
+                "--controller-model-version", "2",
+                "--calibration-mode", "off",
+                "--calibration-labels", str(labels),
+                "--calibration-seed", str(100000000 + seed),
+                "--calibration-rule", rule,
+                "--rounds", "4096",
+                "--window", "256",
+                "--seed", str(seed),
+                "--metrics-out", str(metrics),
+                "--trace-out", str(trace)
+            ]
+
+            subprocess.run(
+                cmd,
+                cwd=ROOT,
+                stdout=f,
+                stderr=subprocess.STDOUT,
+                check=True,
+                timeout=300
+            )
+
+        finally:
+            if server.poll() is None:
+                server.kill()
+            server.wait()
+            sock.unlink(missing_ok=True)
+
+    m = json.loads(metrics.read_text())
+
+    assert m["calibration"]["labels_used"] == labels
+    assert m["calibration"]["calibration_rule"] == rule
+    assert m["used_v2_controller"] is True
+    assert trace.stat().st_size > 0
+
+    print("LER:", m["logical_error_rate"])
+    print("Static LER:", m["static_b0_logical_error_rate"])
+    print("Calibration us:", m["calibration"]["label_elapsed_us"])
+    print("Epoch reconciled:", m["epoch_commit_reconciled"])
+    print("Commit starved:", m["commit_starved"])
+    print("RTL transactions:", m["decoded_rtl_transactions"])
+    print("Execution completed\n", flush=True)
+
+if args.full:
+
+    scenarios = [
+        "alias_single_hot_matched",
+        "heldout_alias_single_08",
+        "heldout_multi_pair_12_67"
+    ]
+
+    for scenario in scenarios:
+        for seed in [6111, 6112, 6113, 6114]:
+            for labels in [256, 512]:
+                for rule in ["veto", "hybrid_a", "hybrid_ab"]:
+                    run_experiment(
+                        scenario, rule, labels, seed
+                    )
+
+else:
+
+    run_experiment(
+        "alias_single_hot_matched",
+        "hybrid_ab",
+        512,
+        6111
+    )
+
+print("EXPERIMENT EXECUTION COMPLETE")

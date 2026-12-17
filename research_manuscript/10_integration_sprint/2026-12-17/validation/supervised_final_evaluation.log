@@ -1,0 +1,32 @@
+logistic_history heldout X Error=1.2756%
+logistic_history heldout Z Error=18.9087%
+logistic_history heldout joint Error=19.9768%
+logistic_history test X Error=1.2736%
+logistic_history test Z Error=3.9937%
+logistic_history test joint Error=5.2226%
+majority heldout X Error=2.0142%
+majority heldout Z Error=14.2273%
+majority heldout joint Error=15.9607%
+majority test X Error=1.9999%
+majority test Z Error=4.6875%
+majority test joint Error=6.5735%
+mlp_history heldout X Error=1.2756%
+mlp_history heldout Z Error=18.6584%
+mlp_history heldout joint Error=19.7388%
+mlp_history test X Error=1.2756%
+mlp_history test Z Error=4.0304%
+mlp_history test joint Error=5.2653%
+syndrome_lookup heldout X Error=1.2573%
+syndrome_lookup heldout Z Error=18.9087%
+syndrome_lookup heldout joint Error=19.9646%
+syndrome_lookup test X Error=1.2675%
+syndrome_lookup test Z Error=3.9937%
+syndrome_lookup test joint Error=5.2165%
+
+Model integrity: PASS
+Dataset integrity: PASS
+Test trajectories: 12
+Held-out trajectories: 4
+Trajectory result rows: 192
+Summary rows: 24
+FINAL SUPERVISED EVALUATION: PASS

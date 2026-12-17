@@ -1,0 +1,12 @@
+{
+  "git_commit": "ba873d93f58e76e81bf89010713d29d01665119b",
+  "daemon_sha256": "f2f4d32ee5a2ddcdca68d62d8bd6abb238ed2c252849a9281278fc9df6816914",
+  "bridge_sha256": "5efb5d48fc425686cfca6ec8a850fa536b804c8b73241461fa2e1addcb2f1e4b",
+  "checkpoint_sha256": "4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da",
+  "runtime_scenario": "alias_single_hot_matched",
+  "calibration_distribution_matched": false,
+  "primary_metric": "Z logical error rate",
+  "x_truth_available": false,
+  "planned_runs": 64,
+  "evidence_status": "exploratory"
+}

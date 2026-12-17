@@ -1,0 +1,21 @@
+Dataset integrity: PASS
+test_stationary_2026 PASS 4096 rounds
+test_stationary_2027 PASS 4096 rounds
+test_stationary_2028 PASS 4096 rounds
+test_hot_pair_2046 PASS 4096 rounds
+test_hot_pair_2047 PASS 4096 rounds
+test_hot_pair_2048 PASS 4096 rounds
+test_abrupt_switch_2066 PASS 4096 rounds
+test_abrupt_switch_2067 PASS 4096 rounds
+test_abrupt_switch_2068 PASS 4096 rounds
+test_gradual_drift_2086 PASS 4096 rounds
+test_gradual_drift_2087 PASS 4096 rounds
+test_gradual_drift_2088 PASS 4096 rounds
+heldout_heldout_pair_12_67_3000 PASS 4096 rounds
+heldout_heldout_pair_12_67_3001 PASS 4096 rounds
+heldout_heldout_pair_12_67_3002 PASS 4096 rounds
+heldout_heldout_pair_12_67_3003 PASS 4096 rounds
+
+Verified trajectories: 16
+Verified rounds: 65536
+STIMULUS REGENERATION: PASS

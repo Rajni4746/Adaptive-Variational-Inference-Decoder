@@ -1,0 +1,32 @@
+Feature allowlist: PASS
+Ground-truth column isolation: PASS
+Record alignment: PASS
+Record uniqueness: PASS
+Trajectory isolation: PASS
+Held-out family isolation: PASS
+Causal history verification: PASS
+Target label domain: PASS
+Records: 344064
+Trajectories: 84
+Partitions: {'train': 229376, 'validation': 49152, 'test': 49152, 'heldout': 16384}
+
+Label distribution:
+('heldout', 'X', 0) 16054
+('heldout', 'X', 1) 330
+('heldout', 'Z', 0) 14053
+('heldout', 'Z', 1) 2331
+('test', 'X', 0) 48169
+('test', 'X', 1) 983
+('test', 'Z', 0) 46848
+('test', 'Z', 1) 2304
+('train', 'X', 0) 224648
+('train', 'X', 1) 4728
+('train', 'Z', 0) 218627
+('train', 'Z', 1) 10749
+('validation', 'X', 0) 48085
+('validation', 'X', 1) 1067
+('validation', 'Z', 0) 46877
+('validation', 'Z', 1) 2275
+
+TRAINING DATA AUDIT: PASS
+Report: /workspaces/Adaptive-Variational-Inference-Decoder/research_manuscript/10_integration_sprint/2026-12-17/validation/training_data_audit.json

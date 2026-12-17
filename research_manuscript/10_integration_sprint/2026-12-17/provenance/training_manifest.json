@@ -1,0 +1,24 @@
+{
+  "seed": 20261217,
+  "git_commit": "ba873d93f58e76e81bf89010713d29d01665119b",
+  "python": "3.14.2 (main, Oct 28 2026, 19:03:49) [GCC 13.3.0]",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "feature_dimension": 277,
+  "history_length": 8,
+  "training_records": 229376,
+  "validation_records": 49152,
+  "fit_partition": "train",
+  "evaluation_partitions": [
+    "train",
+    "validation"
+  ],
+  "test_evaluation": "PENDING",
+  "heldout_evaluation": "PENDING",
+  "regularization": 0.0001,
+  "classification_threshold": 0.5,
+  "dataset_manifest_sha256": "d64b759244e80c58df7c1fcc85757a5c345cb3a2d9beee390f4a7aba32d930a8",
+  "training_script_sha256": "4bfca7b430b700480a137a0d72b48901b260ad10e3b42802b40539726cc00d80",
+  "model_sha256": "8985d26ede9eaed6e35ba36970ffe35c900801090dfafcb130f4beb8e5072c27",
+  "independent_verification": "PENDING"
+}

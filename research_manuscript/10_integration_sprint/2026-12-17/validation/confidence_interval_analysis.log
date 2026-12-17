@@ -1,0 +1,28 @@
+majority test X Error=1.9999% CI=[1.8555, 2.1444]% Delta=0.0000 pp
+syndrome_lookup test X Error=1.2675% CI=[1.2024, 1.3326]% Delta=-0.7324 pp
+logistic_history test X Error=1.2736% CI=[1.2024, 1.3448]% Delta=-0.7263 pp
+mlp_history test X Error=1.2756% CI=[1.2126, 1.3407]% Delta=-0.7243 pp
+majority test Z Error=4.6875% CI=[4.5654, 4.8116]% Delta=0.0000 pp
+syndrome_lookup test Z Error=3.9937% CI=[3.8534, 4.1260]% Delta=-0.6938 pp
+logistic_history test Z Error=3.9937% CI=[3.8534, 4.1260]% Delta=-0.6938 pp
+mlp_history test Z Error=4.0304% CI=[3.8859, 4.1626]% Delta=-0.6571 pp
+majority test joint Error=6.5735% CI=[6.4554, 6.6976]% Delta=0.0000 pp
+syndrome_lookup test joint Error=5.2165% CI=[5.0741, 5.3528]% Delta=-1.3570 pp
+logistic_history test joint Error=5.2226% CI=[5.0741, 5.3630]% Delta=-1.3509 pp
+mlp_history test joint Error=5.2653% CI=[5.1127, 5.4057]% Delta=-1.3082 pp
+majority heldout X Error=2.0142% CI=[1.8677, 2.1606]% Delta=0.0000 pp
+syndrome_lookup heldout X Error=1.2573% CI=[1.1108, 1.4099]% Delta=-0.7568 pp
+logistic_history heldout X Error=1.2756% CI=[1.1353, 1.4160]% Delta=-0.7385 pp
+mlp_history heldout X Error=1.2756% CI=[1.1597, 1.3916]% Delta=-0.7385 pp
+majority heldout Z Error=14.2273% CI=[14.0625, 14.3860]% Delta=0.0000 pp
+syndrome_lookup heldout Z Error=18.9087% CI=[18.6523, 19.2627]% Delta=4.6814 pp
+logistic_history heldout Z Error=18.9087% CI=[18.6523, 19.2627]% Delta=4.6814 pp
+mlp_history heldout Z Error=18.6584% CI=[18.4143, 18.9331]% Delta=4.4312 pp
+majority heldout joint Error=15.9607% CI=[15.7837, 16.1377]% Delta=0.0000 pp
+syndrome_lookup heldout joint Error=19.9646% CI=[19.7266, 20.2026]% Delta=4.0039 pp
+logistic_history heldout joint Error=19.9768% CI=[19.7388, 20.2271]% Delta=4.0161 pp
+mlp_history heldout joint Error=19.7388% CI=[19.5374, 19.9341]% Delta=3.7781 pp
+
+Bootstrap replicates: 10000
+Result rows: 24
+CONFIDENCE INTERVAL ANALYSIS: PASS

@@ -1,0 +1,11 @@
+partition,arm,reference,trajectories,difference_pp,paired_ci95_lower_pp,paired_ci95_upper_pp,interpretation,evidence_status
+test,estimator,static,12,-1.5360514322916667,-1.8310546875,-1.214599609375,lower_error,exploratory
+test,r2d2,static,12,-1.7232259114583333,-1.953125,-1.4851888020833328,lower_error,exploratory
+test,calibrated,static,12,0.12003580729166667,0.018310546875,0.2665201822916664,higher_error,exploratory
+test,r2d2,estimator,12,-0.18717447916666666,-0.3031921386718754,-0.07527669270833287,lower_error,exploratory
+test,calibrated,r2d2,12,1.84326171875,1.6295878092447917,2.010091145833333,higher_error,exploratory
+heldout,estimator,static,4,-7.94677734375,-8.245849609375,-7.525634765625,lower_error,exploratory
+heldout,r2d2,static,4,-8.2275390625,-9.1552734375,-7.2021484375,lower_error,exploratory
+heldout,calibrated,static,4,-3.80859375,-5.792236328125,-2.349853515625,lower_error,exploratory
+heldout,r2d2,estimator,4,-0.28076171875,-1.116943359375,0.372314453125,inconclusive,exploratory
+heldout,calibrated,r2d2,4,4.4189453125,2.435302734375,6.463623046875,higher_error,exploratory

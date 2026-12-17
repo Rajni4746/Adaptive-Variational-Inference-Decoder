@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "records": 344064,
+  "trajectories": 84,
+  "features": [
+    "s_x",
+    "s_z",
+    "history_x",
+    "history_z",
+    "valid_x",
+    "valid_z",
+    "dropout_x",
+    "dropout_z",
+    "calibration_flag",
+    "code_distance"
+  ],
+  "targets": [
+    "logical_x",
+    "logical_z"
+  ],
+  "partition_counts": {
+    "train": 229376,
+    "validation": 49152,
+    "test": 49152,
+    "heldout": 16384
+  },
+  "label_counts": [
+    {
+      "partition": "heldout",
+      "basis": "X",
+      "label": 0,
+      "count": 16054
+    },
+    {
+      "partition": "heldout",
+      "basis": "X",
+      "label": 1,
+      "count": 330
+    },
+    {
+      "partition": "heldout",
+      "basis": "Z",
+      "label": 0,
+      "count": 14053
+    },
+    {
+      "partition": "heldout",
+      "basis": "Z",
+      "label": 1,
+      "count": 2331
+    },
+    {
+      "partition": "test",
+      "basis": "X",
+      "label": 0,
+      "count": 48169
+    },
+    {
+      "partition": "test",
+      "basis": "X",
+      "label": 1,
+      "count": 983
+    },
+    {
+      "partition": "test",
+      "basis": "Z",
+      "label": 0,
+      "count": 46848
+    },
+    {
+      "partition": "test",
+      "basis": "Z",
+      "label": 1,
+      "count": 2304
+    },
+    {
+      "partition": "train",
+      "basis": "X",
+      "label": 0,
+      "count": 224648
+    },
+    {
+      "partition": "train",
+      "basis": "X",
+      "label": 1,
+      "count": 4728
+    },
+    {
+      "partition": "train",
+      "basis": "Z",
+      "label": 0,
+      "count": 218627
+    },
+    {
+      "partition": "train",
+      "basis": "Z",
+      "label": 1,
+      "count": 10749
+    },
+    {
+      "partition": "validation",
+      "basis": "X",
+      "label": 0,
+      "count": 48085
+    },
+    {
+      "partition": "validation",
+      "basis": "X",
+      "label": 1,
+      "count": 1067
+    },
+    {
+      "partition": "validation",
+      "basis": "Z",
+      "label": 0,
+      "count": 46877
+    },
+    {
+      "partition": "validation",
+      "basis": "Z",
+      "label": 1,
+      "count": 2275
+    }
+  ],
+  "dataset_manifest_sha256": "d64b759244e80c58df7c1fcc85757a5c345cb3a2d9beee390f4a7aba32d930a8",
+  "feature_allowlist": "PASS",
+  "record_alignment": "PASS",
+  "record_uniqueness": "PASS",
+  "trajectory_isolation": "PASS",
+  "heldout_family_isolation": "PASS",
+  "causal_history": "PASS",
+  "target_domain": "PASS",
+  "actual_training_leakage": "PENDING"
+}

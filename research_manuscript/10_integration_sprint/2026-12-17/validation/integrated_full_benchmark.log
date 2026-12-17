@@ -1,0 +1,133 @@
+[1/64] test_stationary_2026__static
+PASS | Z failures=85 | Z LER=2.0752%
+[2/64] test_stationary_2026__estimator
+PASS | Z failures=85 | Z LER=2.0752%
+[3/64] test_stationary_2026__r2d2
+PASS | Z failures=85 | Z LER=2.0752%
+[4/64] test_stationary_2026__calibrated
+PASS | Z failures=85 | Z LER=2.0752%
+[5/64] test_stationary_2027__static
+PASS | Z failures=103 | Z LER=2.5146%
+[6/64] test_stationary_2027__estimator
+PASS | Z failures=121 | Z LER=2.9541%
+[7/64] test_stationary_2027__r2d2
+PASS | Z failures=103 | Z LER=2.5146%
+[8/64] test_stationary_2027__calibrated
+PASS | Z failures=103 | Z LER=2.5146%
+[9/64] test_stationary_2028__static
+PASS | Z failures=100 | Z LER=2.4414%
+[10/64] test_stationary_2028__estimator
+PASS | Z failures=113 | Z LER=2.7588%
+[11/64] test_stationary_2028__r2d2
+PASS | Z failures=104 | Z LER=2.5391%
+[12/64] test_stationary_2028__calibrated
+PASS | Z failures=103 | Z LER=2.5146%
+[13/64] test_hot_pair_2046__static
+PASS | Z failures=364 | Z LER=8.8867%
+[14/64] test_hot_pair_2046__estimator
+PASS | Z failures=182 | Z LER=4.4434%
+[15/64] test_hot_pair_2046__r2d2
+PASS | Z failures=184 | Z LER=4.4922%
+[16/64] test_hot_pair_2046__calibrated
+PASS | Z failures=371 | Z LER=9.0576%
+[17/64] test_hot_pair_2047__static
+PASS | Z failures=384 | Z LER=9.3750%
+[18/64] test_hot_pair_2047__estimator
+PASS | Z failures=191 | Z LER=4.6631%
+[19/64] test_hot_pair_2047__r2d2
+PASS | Z failures=199 | Z LER=4.8584%
+[20/64] test_hot_pair_2047__calibrated
+PASS | Z failures=384 | Z LER=9.3750%
+[21/64] test_hot_pair_2048__static
+PASS | Z failures=387 | Z LER=9.4482%
+[22/64] test_hot_pair_2048__estimator
+PASS | Z failures=262 | Z LER=6.3965%
+[23/64] test_hot_pair_2048__r2d2
+PASS | Z failures=258 | Z LER=6.2988%
+[24/64] test_hot_pair_2048__calibrated
+PASS | Z failures=428 | Z LER=10.4492%
+[25/64] test_abrupt_switch_2066__static
+PASS | Z failures=188 | Z LER=4.5898%
+[26/64] test_abrupt_switch_2066__estimator
+PASS | Z failures=137 | Z LER=3.3447%
+[27/64] test_abrupt_switch_2066__r2d2
+PASS | Z failures=129 | Z LER=3.1494%
+[28/64] test_abrupt_switch_2066__calibrated
+PASS | Z failures=193 | Z LER=4.7119%
+[29/64] test_abrupt_switch_2067__static
+PASS | Z failures=180 | Z LER=4.3945%
+[30/64] test_abrupt_switch_2067__estimator
+PASS | Z failures=155 | Z LER=3.7842%
+[31/64] test_abrupt_switch_2067__r2d2
+PASS | Z failures=124 | Z LER=3.0273%
+[32/64] test_abrupt_switch_2067__calibrated
+PASS | Z failures=178 | Z LER=4.3457%
+[33/64] test_abrupt_switch_2068__static
+PASS | Z failures=180 | Z LER=4.3945%
+[34/64] test_abrupt_switch_2068__estimator
+PASS | Z failures=135 | Z LER=3.2959%
+[35/64] test_abrupt_switch_2068__r2d2
+PASS | Z failures=129 | Z LER=3.1494%
+[36/64] test_abrupt_switch_2068__calibrated
+PASS | Z failures=180 | Z LER=4.3945%
+[37/64] test_gradual_drift_2086__static
+PASS | Z failures=262 | Z LER=6.3965%
+[38/64] test_gradual_drift_2086__estimator
+PASS | Z failures=181 | Z LER=4.4189%
+[39/64] test_gradual_drift_2086__r2d2
+PASS | Z failures=184 | Z LER=4.4922%
+[40/64] test_gradual_drift_2086__calibrated
+PASS | Z failures=265 | Z LER=6.4697%
+[41/64] test_gradual_drift_2087__static
+PASS | Z failures=263 | Z LER=6.4209%
+[42/64] test_gradual_drift_2087__estimator
+PASS | Z failures=190 | Z LER=4.6387%
+[43/64] test_gradual_drift_2087__r2d2
+PASS | Z failures=178 | Z LER=4.3457%
+[44/64] test_gradual_drift_2087__calibrated
+PASS | Z failures=266 | Z LER=6.4941%
+[45/64] test_gradual_drift_2088__static
+PASS | Z failures=257 | Z LER=6.2744%
+[46/64] test_gradual_drift_2088__estimator
+PASS | Z failures=246 | Z LER=6.0059%
+[47/64] test_gradual_drift_2088__r2d2
+PASS | Z failures=229 | Z LER=5.5908%
+[48/64] test_gradual_drift_2088__calibrated
+PASS | Z failures=256 | Z LER=6.2500%
+[49/64] heldout_heldout_pair_12_67_3000__static
+PASS | Z failures=599 | Z LER=14.6240%
+[50/64] heldout_heldout_pair_12_67_3000__estimator
+PASS | Z failures=258 | Z LER=6.2988%
+[51/64] heldout_heldout_pair_12_67_3000__r2d2
+PASS | Z failures=250 | Z LER=6.1035%
+[52/64] heldout_heldout_pair_12_67_3000__calibrated
+PASS | Z failures=466 | Z LER=11.3770%
+[53/64] heldout_heldout_pair_12_67_3001__static
+PASS | Z failures=601 | Z LER=14.6729%
+[54/64] heldout_heldout_pair_12_67_3001__estimator
+PASS | Z failures=268 | Z LER=6.5430%
+[55/64] heldout_heldout_pair_12_67_3001__r2d2
+PASS | Z failures=268 | Z LER=6.5430%
+[56/64] heldout_heldout_pair_12_67_3001__calibrated
+PASS | Z failures=329 | Z LER=8.0322%
+[57/64] heldout_heldout_pair_12_67_3002__static
+PASS | Z failures=625 | Z LER=15.2588%
+[58/64] heldout_heldout_pair_12_67_3002__estimator
+PASS | Z failures=297 | Z LER=7.2510%
+[59/64] heldout_heldout_pair_12_67_3002__r2d2
+PASS | Z failures=236 | Z LER=5.7617%
+[60/64] heldout_heldout_pair_12_67_3002__calibrated
+PASS | Z failures=542 | Z LER=13.2324%
+[61/64] heldout_heldout_pair_12_67_3003__static
+PASS | Z failures=578 | Z LER=14.1113%
+[62/64] heldout_heldout_pair_12_67_3003__estimator
+PASS | Z failures=278 | Z LER=6.7871%
+[63/64] heldout_heldout_pair_12_67_3003__r2d2
+PASS | Z failures=301 | Z LER=7.3486%
+[64/64] heldout_heldout_pair_12_67_3003__calibrated
+PASS | Z failures=442 | Z LER=10.7910%
+
+Completed runs: 64
+Total decoded rounds: 262144
+FULL INTEGRATED RUNTIME BENCHMARK: PASS
+Scientific interpretation: EXPLORATORY
