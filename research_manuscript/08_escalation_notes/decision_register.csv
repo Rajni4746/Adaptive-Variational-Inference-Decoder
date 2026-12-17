@@ -20,3 +20,8 @@ D018,I029,Review independent T1-T5 reproduction and raw evidence provenance.,Ver
 D019,I030,Approve five-layer interface specification and execution order.,Technical Lead,PENDING,PENDING
 D020,I031,Review verified checkpoint identity and successful 82-D runtime demonstration.,Technical Lead,PENDING,PENDING
 D021,I032,Review initial calibration output failure and successful fresh-build retest.,Dr. Kurunandan Jain,PENDING,
+D022,I033,Review residual matched-single regression and acceptance criteria.,Dr. Kurunandan Jain,PENDING,
+D023,I034,Approve logical calibration record identity requirements.,Dr. Kurunandan Jain,PENDING,
+D024,I035,Approve logical calibration input provenance requirements.,Dr. Kurunandan Jain,PENDING,
+D025,I036,Reconcile runtime and documented parameter counts.,Dr. Kurunandan Jain,PENDING,
+D026,I037,Review independent integrated reproduction requirements.,Dr. Kurunandan Jain,PENDING,
