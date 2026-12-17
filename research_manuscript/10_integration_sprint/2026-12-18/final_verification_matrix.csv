@@ -1,0 +1,26 @@
+Gate_ID,Verification_Area,Result,Status,Scope,Required_Action
+G001,Weekly artifact integrity,597 of 597 verified,PASS,Local SHA256 verification,Preserve baseline and hashes
+G002,Register structure,6 of 6 registers passed,PASS,CSV structural validation,Preserve unique IDs
+G003,Cross-register linkage,Final source evidence issue decision and section links validated,PASS,Structural reference validation,Preserve links and obtain scientific review
+G004,Numerical reconciliation,118 of 118 checks passed,PASS,Stored experimental results,Independent reproduction pending
+G005,V2 figure identity,24 of 24 registered figures match RC; four historical versions traced,PASS,Artifact identity,Scientific figure review pending
+G006,Figure completeness,25 of 25 V2 figures registered and RC verified,PASS,V2 figure inventory,Publication approval pending
+G007,Common executable baseline,Local verification completed,PARTIAL,Local execution,Team baseline approval pending
+G008,Logical-bit calibration,Scenario-specific improvement and regression,PARTIAL,Simulation experiments,Resolve provenance and regression
+G009,Dataset V1 generation,344064 records and 84 trajectories,PASS,Recorded local generation,Independent validation pending
+G010,Dataset independent validation,Final independent verdict unavailable,UNVERIFIED,Independent validation,Obtain final verification report
+G011,Initial ML training,Training and evaluation completed,PASS,Recorded local experiments,Independent reproduction pending
+G012,Supervised held-out performance,Models did not outperform majority baseline,FAIL,Observed held-out comparison,Investigate generalization
+G013,Integrated decoder benchmark,64 experiments and 262144 rounds,PASS,Recorded execution and numerical checks,Independent reproduction pending
+G014,R2D2 held-out advantage over estimator,Statistically inconclusive,INCONCLUSIVE,Paired comparison,Additional independent evaluation
+G015,Integrated calibration performance,Regression relative to uncalibrated R2D2,FAIL,Task17 benchmark,Investigate calibration protocol
+G016,Independent publication gate,Previously reported noise estimation failure,FAIL,Historical independent report,Reconcile failed proposition
+G017,Physical FPGA validation,Not established,UNVERIFIED,Hardware validation,Do not claim physical validation
+G018,Final independent reproduction,Not performed in Task18,UNVERIFIED,End-to-end reproduction,Obtain independent report
+G019,Final evidence consolidation,31 sources; 69 evidence entries; 45 issues; 34 decisions,PASS,Documentation consolidation,Scientific acceptance pending
+G020,Final manuscript update,Six new manuscript subsections integrated,PASS,Manuscript documentation,Scientific review pending
+G021,Supervisor release approval,Not received,PENDING,Final acceptance,Supervisor review required
+G022,Original evidence availability,426 of 426 accounted for across both workspaces,PASS,Local artifact verification,Preserve original hashes
+G023,External artifact archive,83 archive members verified; 9.31 MiB,PASS,Archive integrity,Preserve archive and manifest
+G024,Portable package distribution,Verified archive exists outside repository,PARTIAL,Handover availability,Obtain approved durable storage and distribution
+G025,Scientific figure approval,Artifact identity established; interpretation pending,PENDING,Scientific review,Obtain reviewer approval

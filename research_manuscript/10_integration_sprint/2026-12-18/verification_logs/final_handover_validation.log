@@ -1,0 +1,20 @@
+Source IDs: 31 PASS
+Evidence_ID 69 PASS
+Issue_ID 45 PASS
+Decision_ID 34 PASS
+Section_ID 12 PASS
+Figure_ID 25 PASS
+Gate_ID 25 PASS
+Evidence-source linkage: PASS
+Issue-source linkage: PASS
+Issue-evidence linkage: PASS
+Decision-issue linkage: PASS
+Section-source linkage: PASS
+Section-evidence linkage: PASS
+New evidence artifact paths: PASS
+Final evidence snapshot consistency: PASS
+Required documentation availability: PASS
+Final gate distribution: {'PASS': 13, 'PARTIAL': 3, 'UNVERIFIED': 3, 'FAIL': 3, 'INCONCLUSIVE': 1, 'PENDING': 2}
+Final structural validation: PASS
+Independent reproduction: PENDING
+Overall release acceptance: PENDING

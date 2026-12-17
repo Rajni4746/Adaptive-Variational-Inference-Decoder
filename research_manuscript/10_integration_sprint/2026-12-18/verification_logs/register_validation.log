@@ -1,0 +1,26 @@
+Evidence: 53 records, structure PASS
+Figure: 19 records, structure PASS
+V2 Figure: 24 records, structure PASS
+Issue: 37 records, structure PASS
+Decision: 26 records, structure PASS
+Reproducibility: 9 records, structure PASS
+
+Evidence status distribution:
+{'Reported': 6, 'Documented': 3, 'Corroborated': 1, 'Adverse result': 2, 'Independently reproduced': 2, 'Reproduced': 2, 'Partially verified': 1, 'Pass with limitations': 1, 'Claim qualification required': 1, 'Independently validated': 1, 'Open defect': 2, 'Limited scope': 1, 'Conditionally complete': 1, 'Background evidence': 1, 'Reported; raw verification pending': 15, 'Archived verdict PASS': 5, 'Local execution PASS': 1, 'Local analysis': 1, 'Residual regression observed': 1, 'Local trace checks PASS': 1, 'Local tests PASS': 1, 'PARTIAL': 1, 'Archived analysis': 2}
+
+Figure status distribution:
+{'Review pending': 4, 'Revision review': 3, 'Candidate': 12}
+
+Issue status distribution:
+{'OPEN': 22, 'PARTIAL': 15}
+
+Decision status distribution:
+{'PENDING': 26}
+
+Cross-register discrepancies: 2
+{'Record_ID': 'I009', 'Link_Column': 'Evidence_ID', 'Missing_Reference': 'ALL', 'Status': 'REVIEW_REQUIRED'}
+{'Record_ID': 'I014', 'Link_Column': 'Evidence_ID', 'Missing_Reference': 'ALL', 'Status': 'REVIEW_REQUIRED'}
+Cross-register linkage: REVIEW_REQUIRED
+Register snapshots: CREATED
+Scientific acceptance: NOT_ASSESSED
+Supervisor approval: PENDING
