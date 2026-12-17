@@ -1,0 +1,9 @@
+Record_ID,Component,Reference,Status,Required_Action
+RC001,Existing RC tag,AVID_UNIFIED_RC_2026-12-11,ARCHIVED,Preserve existing tag
+RC002,RC code revision,818db2c,RECORDED,Confirm team baseline
+RC003,RC results revision,dbe08b9,VERIFIED,Preserve results provenance
+RC004,Task16 dataset evidence,ba873d9,LOCAL_VERIFIED,Independent validation
+RC005,Task17 ML evidence,a292337,LOCAL_VERIFIED,Independent reproduction
+RC006,Task18 handover branch,task18-final-handover,IN_PROGRESS,Commit and submit for review
+RC007,External artifact archive,avid_dataset_and_stimuli.tar.gz,LOCAL_VERIFIED,Approve durable storage
+RC008,Final integrated release,NOT_APPROVED,PENDING,Supervisor acceptance

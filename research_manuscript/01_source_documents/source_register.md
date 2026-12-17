@@ -180,3 +180,72 @@ Evidence: Six calibration budgets, LER and elapsed time.
 
 Archived evidence is separate from the fresh integrated
 runtime experiments.
+
+## 16–18 December Integration and Handover Evidence
+
+### SRC025 — Dataset V1 Generation and Validation
+
+Commit: ba873d93f58e76e81bf89010713d29d01665119b
+Directory: research_manuscript/10_integration_sprint/2026-12-16/
+Primary report: 16_december_consolidated_report.md
+
+Evidence: 344064 records across 84 trajectories,
+trajectory-disjoint partitions and 688128 error-channel checks.
+
+Independent validation: PENDING.
+
+### SRC026 — Supervised ML Decoder Evaluation
+
+Commit: a292337b240d724dd53d4ff4ad9d68e4a12ac325
+Directory: research_manuscript/10_integration_sprint/2026-12-17/
+Primary artifact: results/supervised_final_comparison.csv
+
+Evidence: Majority, syndrome lookup, logistic regression
+and MLP classification comparisons.
+
+Held-out generalization limitation retained.
+
+### SRC027 — Integrated Decoder Benchmarking
+
+Commit: a292337b240d724dd53d4ff4ad9d68e4a12ac325
+Primary artifacts:
+- results/decoder_comparison.csv
+- results/integrated_paired_comparison.csv
+
+Evidence: 64 experiments and 262144 runtime rounds.
+Independent reproduction: PENDING.
+
+### SRC028 — Bayes Reference and Uncertainty Analysis
+
+Directory: research_manuscript/10_integration_sprint/2026-12-17/
+Primary artifacts:
+- results/bayes_floor_comparison.csv
+- results/uncertainty_label_analysis.csv
+
+Privileged simulation reference; not a deployable decoder.
+
+### SRC029 — Final Artifact Integrity and Recovery
+
+Directory: research_manuscript/10_integration_sprint/2026-12-18/
+
+Evidence:
+- 597/597 committed artifacts verified.
+- 426/426 original registered artifacts accounted for.
+- 83 externally stored artifacts packaged and verified.
+
+Archive distribution approval: PENDING.
+
+### SRC030 — Final Numerical Reconciliation
+
+Primary artifact: experimental_reconciliation_checks.csv
+
+Result: 118/118 numerical checks passed.
+Independent experimental reproduction was not performed.
+
+### SRC031 — Final Figure Provenance
+
+Primary artifact: final_figure_handover_register.csv
+
+Result: 25/25 V2 figures match RC archive dbe08b9.
+Historical figure versions retained in provenance records.
+Scientific and publication approval: PENDING.

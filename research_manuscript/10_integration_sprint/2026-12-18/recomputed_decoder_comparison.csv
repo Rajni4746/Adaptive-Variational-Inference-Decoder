@@ -1,0 +1,9 @@
+Partition,Decoder,Trajectories,Rounds,Failures,Recomputed_LER_Percent,Reported_LER_Percent,Reconciliation
+heldout,calibrated,4,16384,1779,10.85815430,10.85815430,PASS
+heldout,estimator,4,16384,1101,6.71997070,6.71997070,PASS
+heldout,r2d2,4,16384,1055,6.43920898,6.43920898,PASS
+heldout,static,4,16384,2403,14.66674805,14.66674805,PASS
+test,calibrated,12,49152,2812,5.72102865,5.72102865,PASS
+test,estimator,12,49152,1998,4.06494141,4.06494141,PASS
+test,r2d2,12,49152,1906,3.87776693,3.87776693,PASS
+test,static,12,49152,2753,5.60099284,5.60099284,PASS
