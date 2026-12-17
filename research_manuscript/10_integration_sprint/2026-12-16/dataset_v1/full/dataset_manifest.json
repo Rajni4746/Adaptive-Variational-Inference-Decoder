@@ -1,0 +1,31 @@
+{
+  "dataset_version": "1.0-candidate",
+  "mode": "full",
+  "git_commit": "8d2aaa558d555501500e11a2e1c3cbbccec6e6f3",
+  "code_distance": 3,
+  "records": 344064,
+  "trajectories": 84,
+  "rounds_per_trajectory": 4096,
+  "history_length": 8,
+  "history_includes_current_round": true,
+  "readout_flip_prob": 0.0,
+  "dropout_prob": 0.0,
+  "calibration_labels_enabled": false,
+  "correction_type": "offline_coset_representative",
+  "noise_families": [
+    "stationary",
+    "hot_pair",
+    "abrupt_switch",
+    "gradual_drift"
+  ],
+  "heldout_family": "heldout_pair_12_67",
+  "generator_script_sha256": "bffa452ba2f66e001232a7493202c6ea1e163b65dfab3d41df4775ab8e2b79c7",
+  "files": {
+    "correction_classes.json": "05fdc12fafef5bc3e887a05c64cd370eef1868caccfb32221c9549efe41cea52",
+    "observations.csv": "8c11222b1697669de2123c09c2078da5934812528d87a99f605c97b7e7832c93",
+    "reference_corrections.csv": "148af8d07c116d5de53d525bdaac3e23a57efa618f4b6abd9eecf7b4cb24e7b4",
+    "trajectory_partitions.csv": "de80e918de67c51d20cf2bed89cefd2414f66ccfd51605bacbad7219e8855ad1",
+    "truth_labels.csv": "14e1f9f5cfd59861b7fd0e1f6cb2fd88557c0c1de44d46379fc2c0d6d68d9e70"
+  },
+  "independent_verification": "PENDING"
+}

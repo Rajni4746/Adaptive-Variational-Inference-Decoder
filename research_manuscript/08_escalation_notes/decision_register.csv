@@ -1,0 +1,27 @@
+Decision_ID,Related_Issue_ID,Decision_Required,Proposed_Reviewer,Status,Reviewer_Response
+D001,I001,Approve revised identifiability claim scope,Supervisor,PENDING,PENDING
+D002,I002,Review adverse hot-single results,Supervisor,PENDING,PENDING
+D003,I003,Review scheduler correction and rerun requirements,Technical Lead,PENDING,PENDING
+D004,I004,Approve replay claim restrictions,Verification Lead,PENDING,PENDING
+D005,I005,Confirm simulation and hardware claim boundaries,Hardware Lead,PENDING,PENDING
+D006,I008;I015,Review timing and environment discrepancies,Verification Lead,PENDING,PENDING
+D007,I011,Confirm Task 29 audit acceptance,Project Lead,PENDING,PENDING
+D008,I017,Approve internal report citation permissions,Supervisor,PENDING,PENDING
+D009,I014,Approve final manuscript and publication package,Supervisor,PENDING,PENDING
+D010,I019,Reconcile stationary temporal and S4 identifiability definitions,Supervisor,PENDING,PENDING
+D011,I020,Reconcile hot-single degradation with TOST equivalence,Supervisor,PENDING,PENDING
+D012,I021;I022,Correct C9 LER narrative and reconcile F10 confidence intervals,Research Lead,PENDING,PENDING
+D013,I023,Approve version-specific experimental classification,Technical Lead,PENDING,PENDING
+D014,I024,Review individual verdicts and archived run provenance,Verification Lead,PENDING,PENDING
+D015,I026,"Approve canonical repository, branch and exact RC revision.",Supervisor,PENDING,PENDING
+D016,I027,Review independent publication gate failure and numerical threshold discrepancy.,Verification Lead,PENDING,PENDING
+D017,I028,Approve shared calibration record format and Rule A/B/AB interface.,Technical Lead,PENDING,PENDING
+D018,I029,Review independent T1-T5 reproduction and raw evidence provenance.,Verification Lead,PENDING,PENDING
+D019,I030,Approve five-layer interface specification and execution order.,Technical Lead,PENDING,PENDING
+D020,I031,Review verified checkpoint identity and successful 82-D runtime demonstration.,Technical Lead,PENDING,PENDING
+D021,I032,Review initial calibration output failure and successful fresh-build retest.,Dr. Kurunandan Jain,PENDING,
+D022,I033,Review residual matched-single regression and acceptance criteria.,Dr. Kurunandan Jain,PENDING,
+D023,I034,Approve logical calibration record identity requirements.,Dr. Kurunandan Jain,PENDING,
+D024,I035,Approve logical calibration input provenance requirements.,Dr. Kurunandan Jain,PENDING,
+D025,I036,Reconcile runtime and documented parameter counts.,Dr. Kurunandan Jain,PENDING,
+D026,I037,Review independent integrated reproduction requirements.,Dr. Kurunandan Jain,PENDING,

@@ -1,0 +1,27 @@
+Loading dataset...
+Loaded: {'train': 229376, 'validation': 49152, 'test': 49152, 'heldout': 16384}
+Feature dimension: 277
+Training Logistic Regression: X
+Optimizer success: True
+Optimizer message: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+Iterations: 54
+majority X train Accuracy: 97.9388 Class error: 2.0612
+syndrome_lookup X train Accuracy: 98.778 Class error: 1.222
+logistic_history X train Accuracy: 98.7728 Class error: 1.2272
+majority X validation Accuracy: 97.8292 Class error: 2.1708
+syndrome_lookup X validation Accuracy: 98.7976 Class error: 1.2024
+logistic_history X validation Accuracy: 98.7935 Class error: 1.2065
+Training Logistic Regression: Z
+Optimizer success: True
+Optimizer message: CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+Iterations: 84
+majority Z train Accuracy: 95.3138 Class error: 4.6862
+syndrome_lookup Z train Accuracy: 95.9913 Class error: 4.0087
+logistic_history Z train Accuracy: 95.9904 Class error: 4.0096
+majority Z validation Accuracy: 95.3715 Class error: 4.6285
+syndrome_lookup Z validation Accuracy: 95.9513 Class error: 4.0487
+logistic_history Z validation Accuracy: 95.9513 Class error: 4.0487
+
+SUPERVISED BASELINE TRAINING: PASS
+Results: /workspaces/Adaptive-Variational-Inference-Decoder/research_manuscript/10_integration_sprint/2026-12-17/results/ml_training_results.csv
+Models: /workspaces/Adaptive-Variational-Inference-Decoder/research_manuscript/10_integration_sprint/2026-12-17/models/supervised_baseline.json

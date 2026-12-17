@@ -1,0 +1,19 @@
+{
+  "method": "exact_logical_class_posterior",
+  "partitions": [
+    "train",
+    "validation"
+  ],
+  "records": 278528,
+  "basis_evaluations": 557056,
+  "ambiguity_thresholds": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "uses_privileged_simulation_theta": true,
+  "deployable_inference_feature": false,
+  "soft_label_training_performed": false,
+  "test_heldout_tuning_performed": false,
+  "independent_verification": "PENDING"
+}

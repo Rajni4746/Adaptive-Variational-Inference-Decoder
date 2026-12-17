@@ -1,0 +1,14 @@
+Scenario_ID,Noise_Family,Partition,Trajectories,Records,Internal_Validation_Status
+NS001,abrupt_switch,test,3,12288,PASS
+NS002,abrupt_switch,train,14,57344,PASS
+NS003,abrupt_switch,validation,3,12288,PASS
+NS004,gradual_drift,test,3,12288,PASS
+NS005,gradual_drift,train,14,57344,PASS
+NS006,gradual_drift,validation,3,12288,PASS
+NS007,heldout_pair_12_67,heldout,4,16384,PASS
+NS008,hot_pair,test,3,12288,PASS
+NS009,hot_pair,train,14,57344,PASS
+NS010,hot_pair,validation,3,12288,PASS
+NS011,stationary,test,3,12288,PASS
+NS012,stationary,train,14,57344,PASS
+NS013,stationary,validation,3,12288,PASS

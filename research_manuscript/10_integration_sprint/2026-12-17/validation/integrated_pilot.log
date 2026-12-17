@@ -1,0 +1,30 @@
+Runtime binary integrity: PASS
+Pilot stimulus integrity: PASS
+
+Running: static
+Execution: PASS
+Reported LER: 0.02075
+Calibration labels: 0
+RTL transactions: 4096
+
+Running: estimator
+Execution: PASS
+Reported LER: 0.02075
+Calibration labels: 0
+RTL transactions: 4096
+
+Running: r2d2
+Execution: PASS
+Reported LER: 0.02075
+Calibration labels: 0
+RTL transactions: 4096
+
+Running: calibrated
+Execution: PASS
+Reported LER: 0.02075
+Calibration labels: 256
+RTL transactions: 4096
+
+Completed arms: 4
+FOUR-ARM RUNTIME PILOT: PASS
+Scientific metric validation: PENDING

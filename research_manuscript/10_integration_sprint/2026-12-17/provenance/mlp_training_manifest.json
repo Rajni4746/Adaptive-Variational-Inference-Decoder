@@ -1,0 +1,27 @@
+{
+  "model": "supervised_mlp",
+  "architecture": [
+    277,
+    64,
+    32,
+    2
+  ],
+  "seed": 20261217,
+  "numpy": "2.5.5",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 512,
+  "max_epochs": 30,
+  "patience": 5,
+  "completed_epochs": 8,
+  "best_epoch": 3,
+  "best_validation_loss": 0.06139944866299629,
+  "fit_partition": "train",
+  "selection_partition": "validation",
+  "test_evaluation": "PENDING",
+  "heldout_evaluation": "PENDING",
+  "dataset_manifest_sha256": "d64b759244e80c58df7c1fcc85757a5c345cb3a2d9beee390f4a7aba32d930a8",
+  "script_sha256": "3497a9ff5beb5ff14543e38eca2aa6bc14b213e8f5bbe50175214e3610c276b3",
+  "model_sha256": "d1d7e9f151ce2ce2ab09950ed76fbfd9343186e523c568217a7ae16f3ff99c82",
+  "independent_verification": "PENDING"
+}

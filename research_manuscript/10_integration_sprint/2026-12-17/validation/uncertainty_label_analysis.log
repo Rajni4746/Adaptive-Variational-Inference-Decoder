@@ -1,0 +1,22 @@
+Dataset integrity: PASS
+Selected records: 278528
+Basis evaluations: 557056
+Scenario summary rows: 16
+Oracle cache: CacheInfo(hits=552957, misses=4099, maxsize=32768, currsize=4099)
+train abrupt_switch X uncertainty= 0.012194 ambiguity= 0.040632
+train abrupt_switch Z uncertainty= 0.030073 ambiguity= 0.117868
+train gradual_drift X uncertainty= 0.011952 ambiguity= 0.03976
+train gradual_drift Z uncertainty= 0.038245 ambiguity= 0.132917
+train hot_pair X uncertainty= 0.012128 ambiguity= 0.040353
+train hot_pair Z uncertainty= 0.041607 ambiguity= 0.18267
+train stationary X uncertainty= 0.012291 ambiguity= 0.040876
+train stationary Z uncertainty= 0.025444 ambiguity= 0.088937
+validation abrupt_switch X uncertainty= 0.011761 ambiguity= 0.039144
+validation abrupt_switch Z uncertainty= 0.030581 ambiguity= 0.119954
+validation gradual_drift X uncertainty= 0.011989 ambiguity= 0.039876
+validation gradual_drift Z uncertainty= 0.037769 ambiguity= 0.134277
+validation hot_pair X uncertainty= 0.012405 ambiguity= 0.04126
+validation hot_pair Z uncertainty= 0.040789 ambiguity= 0.181722
+validation stationary X uncertainty= 0.011591 ambiguity= 0.038493
+validation stationary Z uncertainty= 0.025769 ambiguity= 0.09082
+UNCERTAINTY LABEL ANALYSIS: PASS

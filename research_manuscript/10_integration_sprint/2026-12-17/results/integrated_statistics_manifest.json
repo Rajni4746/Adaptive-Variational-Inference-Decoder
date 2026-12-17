@@ -1,0 +1,13 @@
+{
+  "seed": 20261217,
+  "bootstrap_replicates": 10000,
+  "resampling_unit": "trajectory",
+  "stratification": "noise_family",
+  "primary_metric": "Z logical error rate",
+  "paired_comparisons": 10,
+  "multiple_comparison_adjustment": false,
+  "heldout_sample_size": 4,
+  "calibration_distribution_matched": false,
+  "independent_verification": "PENDING",
+  "interpretation": "EXPLORATORY"
+}

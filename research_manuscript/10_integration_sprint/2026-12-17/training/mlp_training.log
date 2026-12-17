@@ -1,0 +1,17 @@
+Loading train and validation data...
+Loaded: {'train': 229376, 'validation': 49152}
+Epoch 01 | Train loss=0.100128 | Val loss=0.061857 | X error=1.2207% | Z error=4.1219%
+Epoch 02 | Train loss=0.061402 | Val loss=0.061455 | X error=1.2024% | Z error=4.0548%
+Epoch 03 | Train loss=0.061093 | Val loss=0.061399 | X error=1.2004% | Z error=4.0690%
+Epoch 04 | Train loss=0.060803 | Val loss=0.061424 | X error=1.2044% | Z error=4.0894%
+Epoch 05 | Train loss=0.060448 | Val loss=0.061563 | X error=1.2024% | Z error=4.0955%
+Epoch 06 | Train loss=0.060094 | Val loss=0.061947 | X error=1.2105% | Z error=4.2053%
+Epoch 07 | Train loss=0.059960 | Val loss=0.062398 | X error=1.2146% | Z error=4.2013%
+Epoch 08 | Train loss=0.059554 | Val loss=0.062769 | X error=1.2126% | Z error=4.0792%
+Early stopping
+
+Best epoch: 3
+Best validation loss: 0.06139944866299629
+MLP TRAINING: PASS
+Model: /workspaces/Adaptive-Variational-Inference-Decoder/research_manuscript/10_integration_sprint/2026-12-17/models/supervised_mlp.npz
+Results: /workspaces/Adaptive-Variational-Inference-Decoder/research_manuscript/10_integration_sprint/2026-12-17/results/mlp_training_results.csv

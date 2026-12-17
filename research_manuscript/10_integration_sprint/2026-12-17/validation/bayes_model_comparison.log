@@ -1,0 +1,44 @@
+logistic_history heldout heldout_pair_12_67 X Model=1.2756% Floor=1.2172% Gap=0.0584 pp
+logistic_history heldout heldout_pair_12_67 Z Model=18.9087% Floor=5.1657% Gap=13.7430 pp
+logistic_history test abrupt_switch X Model=1.4242% Floor=1.2172% Gap=0.2069 pp
+logistic_history test abrupt_switch Z Model=3.8900% Floor=3.0055% Gap=0.8844 pp
+logistic_history test gradual_drift X Model=1.0986% Floor=1.2172% Gap=-0.1186 pp
+logistic_history test gradual_drift Z Model=4.2969% Floor=3.8819% Gap=0.4150 pp
+logistic_history test hot_pair X Model=1.3997% Floor=1.2172% Gap=0.1825 pp
+logistic_history test hot_pair Z Model=4.1260% Floor=4.1002% Gap=0.0257 pp
+logistic_history test stationary X Model=1.1719% Floor=1.2172% Gap=-0.0453 pp
+logistic_history test stationary Z Model=3.6621% Floor=2.5287% Gap=1.1334 pp
+majority heldout heldout_pair_12_67 X Model=2.0142% Floor=1.2172% Gap=0.7969 pp
+majority heldout heldout_pair_12_67 Z Model=14.2273% Floor=5.1657% Gap=9.0616 pp
+majority test abrupt_switch X Model=2.1322% Floor=1.2172% Gap=0.9149 pp
+majority test abrupt_switch Z Model=4.8340% Floor=3.0055% Gap=1.8284 pp
+majority test gradual_drift X Model=1.8311% Floor=1.2172% Gap=0.6138 pp
+majority test gradual_drift Z Model=4.7852% Floor=3.8819% Gap=0.9033 pp
+majority test hot_pair X Model=1.9287% Floor=1.2172% Gap=0.7115 pp
+majority test hot_pair Z Model=4.8096% Floor=4.1002% Gap=0.7093 pp
+majority test stationary X Model=2.1077% Floor=1.2172% Gap=0.8905 pp
+majority test stationary Z Model=4.3213% Floor=2.5287% Gap=1.7926 pp
+mlp_history heldout heldout_pair_12_67 X Model=1.2756% Floor=1.2172% Gap=0.0584 pp
+mlp_history heldout heldout_pair_12_67 Z Model=18.6584% Floor=5.1657% Gap=13.4927 pp
+mlp_history test abrupt_switch X Model=1.4079% Floor=1.2172% Gap=0.1907 pp
+mlp_history test abrupt_switch Z Model=3.8981% Floor=3.0055% Gap=0.8926 pp
+mlp_history test gradual_drift X Model=1.0905% Floor=1.2172% Gap=-0.1267 pp
+mlp_history test gradual_drift Z Model=4.3294% Floor=3.8819% Gap=0.4475 pp
+mlp_history test hot_pair X Model=1.4242% Floor=1.2172% Gap=0.2069 pp
+mlp_history test hot_pair Z Model=4.2643% Floor=4.1002% Gap=0.1641 pp
+mlp_history test stationary X Model=1.1800% Floor=1.2172% Gap=-0.0372 pp
+mlp_history test stationary Z Model=3.6296% Floor=2.5287% Gap=1.1009 pp
+syndrome_lookup heldout heldout_pair_12_67 X Model=1.2573% Floor=1.2172% Gap=0.0401 pp
+syndrome_lookup heldout heldout_pair_12_67 Z Model=18.9087% Floor=5.1657% Gap=13.7430 pp
+syndrome_lookup test abrupt_switch X Model=1.4160% Floor=1.2172% Gap=0.1988 pp
+syndrome_lookup test abrupt_switch Z Model=3.8900% Floor=3.0055% Gap=0.8844 pp
+syndrome_lookup test gradual_drift X Model=1.0742% Floor=1.2172% Gap=-0.1430 pp
+syndrome_lookup test gradual_drift Z Model=4.2969% Floor=3.8819% Gap=0.4150 pp
+syndrome_lookup test hot_pair X Model=1.3997% Floor=1.2172% Gap=0.1825 pp
+syndrome_lookup test hot_pair Z Model=4.1260% Floor=4.1002% Gap=0.0257 pp
+syndrome_lookup test stationary X Model=1.1800% Floor=1.2172% Gap=-0.0372 pp
+syndrome_lookup test stationary Z Model=3.6621% Floor=2.5287% Gap=1.1334 pp
+
+Trajectory comparisons: 128
+Scenario comparisons: 40
+BAYES MODEL COMPARISON: PASS

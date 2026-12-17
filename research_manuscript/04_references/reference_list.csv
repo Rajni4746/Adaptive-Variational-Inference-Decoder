@@ -1,0 +1,27 @@
+Reference_ID,Citation_Key,Author,Year,Topic,DOI_or_Identifier,Source_ID,Manuscript_Section,Verification_Status
+R001,fowler2012,Fowler et al.,2012,Surface codes,10.1103/PhysRevA.86.032324,SRC001;SRC003,Background,Source checked
+R002,dennis2002,Dennis et al.,2002,Topological quantum memory,10.1063/1.1499754,SRC001;SRC003,Background,Source checked
+R003,gidney2021,Gidney,2021,Stim simulator,Quantum 5 497,SRC003,Methodology,Source checked
+R004,higgott2025,Higgott and Gidney,2025,Sparse Blossom decoder,10.22331/q-2025-01-20-1600,SRC001,Related Work,Source checked
+R005,baireuther2018,Baireuther et al.,2018,Correlated error decoding,10.22331/q-2018-01-29-48,SRC001,Related Work,Source checked
+R006,barber2025,Barber et al.,2025,Real-time decoding,10.1038/s41928-024-01319-5,SRC001,Related Work,Source checked
+R007,battistel2023,Battistel et al.,2023,Real-time QEC review,10.1088/2399-1984/aceba6,SRC001,Related Work,Source checked
+R008,spitz2018,Spitz et al.,2018,Adaptive weight estimation,10.1002/qute.201800012,SRC001,Adaptive Decoding,Source checked
+R009,sweke2020,Sweke et al.,2020,RL decoders,10.1088/2632-2153/abc609,SRC001,Controller,Source checked
+R010,kapturowski2019,Kapturowski et al.,2019,R2D2 reinforcement learning,ICLR 2019,SRC001,Controller,Source checked
+R011,hochreiter1997,Hochreiter and Schmidhuber,1997,LSTM,10.1162/neco.1997.9.8.1735,SRC001,Controller,Source checked
+R012,liu1989,Liu and Nocedal,1989,Limited memory BFGS,10.1007/BF01589116,SRC001;SRC003,Optimization,Source checked
+R013,tierney1986,Tierney and Kadane,1986,Posterior approximation,10.1080/01621459.1986.10478240,SRC001,Bayesian Estimation,Source checked
+R014,wagner2023,Wagner et al.,2023,Logical noise learning,10.1103/PhysRevLett.130.200601,SRC001,Identifiability,Source checked
+R015,flammia2020,Flammia and Wallman,2020,Pauli channel estimation,10.1145/3408039,SRC001,Noise Model,Source checked
+R016,google2023,Google Quantum AI,2023,Surface code scaling,10.1038/s41586-022-05434-1,SRC001,Background,Source checked
+R017,roffe2020,Roffe et al.,2020,Quantum LDPC decoding,10.1103/PhysRevResearch.2.043423,SRC001,Decoder Architecture,Source checked
+R018,efron1993,Efron and Tibshirani,1993,Bootstrap statistics,Book 1993,SRC001,Statistical Analysis,Source checked
+R019,holm1979,Holm,1979,Multiple hypothesis correction,Scandinavian Journal of Statistics 6 65-70,SRC001,Statistical Analysis,Source checked
+R020,liyanage2023,Liyanage et al.,2023,FPGA surface code decoding,10.1109/FCCM57271.2023.00045,SRC001,Hardware Architecture,Source checked
+INT001,avid_manuscript,AVID project team,PENDING,Main manuscript,SRC001,SRC001,All Sections,Internal draft
+INT002,avid_coset_analysis,PENDING,PENDING,Logical coset analysis,SRC002,SRC002,Identifiability,Metadata pending
+INT003,avid_independent_review,PENDING,PENDING,Independent verification,SRC003,SRC003,Validation,Metadata pending
+INT004,avid_validation_report,PENDING,PENDING,Independent validation report,SRC004,SRC004,Results and Limitations,Metadata pending
+INT005,avid_task_handover,PENDING,PENDING,Task 20 to 29 handover,SRC005,SRC005,Reproducibility,Internal report
+R021,riverlane2026,PENDING,2026,QEC industry report,SRC006,SRC006,Background,Metadata pending

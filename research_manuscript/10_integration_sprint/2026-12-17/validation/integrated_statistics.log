@@ -1,0 +1,16 @@
+Matched trajectory verification: PASS
+Saved: decoder_comparison.csv 28 rows
+test estimator vs static delta=-1.5361 pp CI=[-1.8311, -1.2146] lower_error
+test r2d2 vs static delta=-1.7232 pp CI=[-1.9531, -1.4852] lower_error
+test calibrated vs static delta=0.1200 pp CI=[0.0183, 0.2665] higher_error
+test r2d2 vs estimator delta=-0.1872 pp CI=[-0.3032, -0.0753] lower_error
+test calibrated vs r2d2 delta=1.8433 pp CI=[1.6296, 2.0101] higher_error
+heldout estimator vs static delta=-7.9468 pp CI=[-8.2458, -7.5256] lower_error
+heldout r2d2 vs static delta=-8.2275 pp CI=[-9.1553, -7.2021] lower_error
+heldout calibrated vs static delta=-3.8086 pp CI=[-5.7922, -2.3499] lower_error
+heldout r2d2 vs estimator delta=-0.2808 pp CI=[-1.1169, 0.3723] inconclusive
+heldout calibrated vs r2d2 delta=4.4189 pp CI=[2.4353, 6.4636] higher_error
+Saved: integrated_confidence_intervals.csv 8 rows
+Saved: integrated_paired_comparison.csv 10 rows
+
+INTEGRATED STATISTICAL ANALYSIS: PASS

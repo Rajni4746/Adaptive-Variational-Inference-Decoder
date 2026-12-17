@@ -1,0 +1,1 @@
+[avid_daemon] Controller=R2D2-V2 obs_dim=82 ckpt=checkpoints/v2/r2d2_v2_trained.bin sha256=4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da

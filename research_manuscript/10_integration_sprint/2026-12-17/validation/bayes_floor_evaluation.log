@@ -1,0 +1,40 @@
+Dataset integrity: PASS
+Processed: 50000
+Processed: 100000
+Processed: 150000
+Processed: 200000
+Processed: 250000
+Processed: 300000
+heldout heldout_pair_12_67 X Floor=1.2172% Oracle error=1.2695%
+heldout heldout_pair_12_67 Z Floor=5.1657% Oracle error=4.8950%
+test abrupt_switch X Floor=1.2172% Oracle error=1.4160%
+test abrupt_switch Z Floor=3.0055% Oracle error=2.8483%
+test gradual_drift X Floor=1.2172% Oracle error=1.0742%
+test gradual_drift Z Floor=3.8819% Oracle error=4.1748%
+test hot_pair X Floor=1.2172% Oracle error=1.3997%
+test hot_pair Z Floor=4.1002% Oracle error=4.1260%
+test stationary X Floor=1.2172% Oracle error=1.1800%
+test stationary Z Floor=2.5287% Oracle error=2.3600%
+train abrupt_switch X Floor=1.2172% Oracle error=1.2068%
+train abrupt_switch Z Floor=3.0055% Oracle error=2.9907%
+train gradual_drift X Floor=1.2172% Oracle error=1.1928%
+train gradual_drift Z Floor=3.8819% Oracle error=3.7807%
+train hot_pair X Floor=1.2172% Oracle error=1.2905%
+train hot_pair Z Floor=4.1002% Oracle error=4.1120%
+train stationary X Floor=1.2172% Oracle error=1.2015%
+train stationary Z Floor=2.5287% Oracle error=2.5635%
+validation abrupt_switch X Floor=1.2172% Oracle error=1.1882%
+validation abrupt_switch Z Floor=3.0055% Oracle error=3.1982%
+validation gradual_drift X Floor=1.2172% Oracle error=1.2533%
+validation gradual_drift Z Floor=3.8819% Oracle error=3.8737%
+validation hot_pair X Floor=1.2172% Oracle error=1.2777%
+validation hot_pair Z Floor=4.1002% Oracle error=4.0039%
+validation stationary X Floor=1.2172% Oracle error=1.0905%
+validation stationary Z Floor=2.5287% Oracle error=2.7344%
+
+Oracle cache: CacheInfo(hits=684028, misses=4100, maxsize=32768, currsize=4100)
+Records: 344064
+Basis evaluations: 688128
+Trajectory result rows: 168
+Scenario result rows: 26
+BAYES FLOOR EVALUATION: PASS
