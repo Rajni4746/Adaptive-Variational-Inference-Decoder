@@ -1,0 +1,31 @@
+{
+  "dataset_version": "1.0-candidate",
+  "mode": "pilot",
+  "git_commit": "8d2aaa558d555501500e11a2e1c3cbbccec6e6f3",
+  "code_distance": 3,
+  "records": 3328,
+  "trajectories": 13,
+  "rounds_per_trajectory": 256,
+  "history_length": 8,
+  "history_includes_current_round": true,
+  "readout_flip_prob": 0.0,
+  "dropout_prob": 0.0,
+  "calibration_labels_enabled": false,
+  "correction_type": "offline_coset_representative",
+  "noise_families": [
+    "stationary",
+    "hot_pair",
+    "abrupt_switch",
+    "gradual_drift"
+  ],
+  "heldout_family": "heldout_pair_12_67",
+  "generator_script_sha256": "bffa452ba2f66e001232a7493202c6ea1e163b65dfab3d41df4775ab8e2b79c7",
+  "files": {
+    "correction_classes.json": "05fdc12fafef5bc3e887a05c64cd370eef1868caccfb32221c9549efe41cea52",
+    "observations.csv": "ea54772dfb39778682a24a5f56b1861491b23adebb983709efe65fc766453b26",
+    "reference_corrections.csv": "7174ceb6bc7d6179351de0fec81d6e440884d2b70831c92090215be71b58dabc",
+    "trajectory_partitions.csv": "be79de4f6469035740466e0433c7a486c44338b66acf30b3c3fd4623f8fa4c88",
+    "truth_labels.csv": "6102183fd9c25630807430db0211e7f8d34d53c65a39beeb131724647d4cbedf"
+  },
+  "independent_verification": "PENDING"
+}

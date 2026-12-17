@@ -1,0 +1,9 @@
+Scenario,Basis,Joint_Rows,Joint_Columns,Probability_Sum,Oracle_LER_pct,Status
+R0,X,16,2,1.0,2.5287,PASS
+R0,Z,16,2,1.0,2.5287,PASS
+R1,X,16,2,1.0,4.0547,PASS
+R1,Z,16,2,1.0,2.6971,PASS
+S2,X,16,2,1.0,5.7079,PASS
+S2,Z,16,2,1.0,5.7079,PASS
+S3,X,16,2,1.0,5.7079,PASS
+S3,Z,16,2,1.0,5.7079,PASS

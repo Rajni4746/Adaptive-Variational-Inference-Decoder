@@ -1,0 +1,2 @@
+# Preserve exact CSV bytes for SHA-256 verification
+*.csv -text

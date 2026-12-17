@@ -1,0 +1,32 @@
+correction_classes.json SHA-256: PASS
+observations.csv SHA-256: PASS
+reference_corrections.csv SHA-256: PASS
+trajectory_partitions.csv SHA-256: PASS
+truth_labels.csv SHA-256: PASS
+Generator hash: PASS
+Git HEAD alignment: PASS
+Manifest configuration: PASS
+Partition and seed isolation: PASS
+Correction class validation: PASS
+Observation schema isolation: PASS
+Validated records: 50000
+Validated records: 100000
+Validated records: 150000
+Validated records: 200000
+Validated records: 250000
+Validated records: 300000
+Record counts and unique IDs: PASS
+Cross-file alignment: PASS
+Trajectory consistency: PASS
+Syndrome consistency: PASS
+Logical label consistency: PASS
+Reference corrections: PASS
+Residual error checks: PASS
+History and temporal isolation: PASS
+Ideal readout configuration: PASS
+
+Validated records: 344064
+Validated trajectories: 84
+Validated error channels: 688128
+
+FULL DATASET V1 VALIDATION: PASS
